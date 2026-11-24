@@ -1,0 +1,12 @@
+# example.calc - a sample program for the Calc starter interpreter
+
+let width = 12;
+let height = 5;
+print width * height;          # 60
+
+let area = width * height;
+area = area - 10;
+print area;                    # 50
+
+print (2 + 3) * 4 - -6 / 2;    # 23
+print 10 - 4 - 3;              # 3  (left-associative)
