@@ -1,0 +1,18 @@
+# Minimal Doxygen configuration for the Calc starter interpreter.
+# Run with: make docs   (output in docs/code/html/index.html)
+
+PROJECT_NAME           = "Calc"
+PROJECT_BRIEF          = "Starter interpreter demonstrating the Interpreter pattern"
+OUTPUT_DIRECTORY       = docs/code
+INPUT                  = include src
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+CLASS_GRAPH            = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
