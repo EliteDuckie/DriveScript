@@ -1,0 +1,33 @@
+stages:
+   - documentation
+   - quality
+   - build
+
+variables:
+  GIT_STRATEGY: clone
+  TIMEOUT: 10m
+
+versionInfo:
+   stage: documentation
+   script:
+      - make version
+
+styleCheck:
+   stage: quality
+   script:
+      - make style
+
+staticAnalysis:
+   stage: quality
+   script:
+      - make static
+
+buildProject:
+   stage: build
+   script:
+      - make calc
+
+memoryCheck:
+   stage: build
+   script:
+      - make memcheck
