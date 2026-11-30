@@ -1,12 +1,16 @@
-# example.calc - a sample program for the Calc starter interpreter
+StartEngine
 
-let width = 12;
-let height = 5;
-print width * height;          # 60
+bumperSticker example.calc - a sample program for the DriveScript language
 
-let area = width * height;
-area = area - 10;
-print area;                    # 50
+car McQueen transport 12!
+car Mater transport 5!
+radio McQueen up-shift Mater!                           bumperSticker 60
 
-print (2 + 3) * 4 - -6 / 2;    # 23
-print 10 - 4 - 3;              # 3  (left-associative)
+car Luigi transport (McQueen up-shift Mater)!
+Luigi transport Luigi brake 10!
+radio Luigi!                                            bumperSticker 50
+
+radio (2 accelerate 3) up-shift 4 brake (0 brake 6) down-shift 2!  bumperSticker 23
+radio 10 brake 4 brake 3!                               bumperSticker 3 (left-associative)
+
+TurnOffEngine

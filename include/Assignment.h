@@ -1,0 +1,38 @@
+/**
+ * @file Assignment.h
+ * @brief AST node for changing an existing variable.
+ */
+#ifndef ASSIGNMENT_H_INCLUDED
+#define ASSIGNMENT_H_INCLUDED
+
+#include <string>
+
+#include "Expression.h"
+#include "Statement.h"
+
+/**
+ * @brief <tt>x = expr;</tt> changes an existing variable.
+ *        Grammar: @c assignment
+ */
+class Assignment : public Statement {
+ public:
+  /**
+   * @brief Creates an assignment.
+   * @param n Variable name.
+   * @param e New value expression.
+   */
+  Assignment(const std::string& n, ExprPtr e);
+
+  /**
+   * @brief Evaluates the new value and stores it in the variable.
+   * @param env The environment in which to find the variable.
+   * @throws CalcError if the variable is not declared.
+   */
+  void execute(Environment& env) const override;
+
+ private:
+  std::string name;  ///< variable being assigned
+  ExprPtr value;     ///< new value
+};
+
+#endif  // ASSIGNMENT_H_INCLUDED
