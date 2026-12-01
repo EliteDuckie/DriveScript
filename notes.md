@@ -1,0 +1,1 @@
+note(Ross): idea folder is the folder that is automatically created by the ide i use (CLion). there is nothing critical in it so its safe to delete it. though i would suggest to delete it at the end of the project since if ill be working on anything again this folfer will be auto created again
