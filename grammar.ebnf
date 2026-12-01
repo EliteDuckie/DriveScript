@@ -24,7 +24,7 @@ string = ‘“‘, { string_character }, ‘“‘ ;
 
 number = digit, { digit } ;
 
-identifier = letter, { letter | digit | “_”} ;
+identifier = letter, { "-" | letter | digit | “_”} ;
 
 
 EXPRESSIONS
