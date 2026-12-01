@@ -84,7 +84,7 @@ string_char = identifier, "seat", "[", expression, "]" ;
 
 COMMENTS
 
-comment = “bumper sticker”, { any_character_except_newline } ;
+comment = “bumperSticker”, { any_character_except_newline } ;
 
 
 LEXICAL RULES
