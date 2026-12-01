@@ -1,0 +1,97 @@
+
+DriveScript EBNF
+
+program = “StartEngine”, { statement | comment }, “TurnOffEngine” ;
+
+
+STATEMENTS
+
+statement = declaration | assignment | print | if_statement | while_statement | for_statement | function_def | return_statement ;
+
+declaration = type, identifier, “transport”, expression, “!” ; 
+
+assignment = identifier, “transport”, expression, “!” ;
+
+print = “radio”, expression, “!” ;
+
+
+DATA TYPES
+
+type = “bus” | “car” | “train” ;
+
+boolean = “green-light” | “red-light” ;
+
+string = ‘“‘, { string_character }, ‘“‘ ;
+
+number = digit, { digit } ;
+
+identifier = letter, { letter | digit | “_”} ;
+
+
+EXPRESSIONS
+
+expression = logical_expression ;
+
+logical_expression = relational_expression, { logical_operator, relational_expression } ;
+
+logical_operator = “split” | “merge” ;
+
+relational_expression = arithmetic_expression, [ relational_operator, arithmetic_expression ] ;
+
+relational_operator = "same_lane" | "diff_lane" | "slower_than" | "faster_than" | "slower_match" | "faster_match" ; 
+
+arithmetic_expression = term, { (“accelerate” | “brake”), term };
+
+term = factor, { (“up-shift” | “down-shift” | “neutral”), factor } ;
+
+factor = number | boolean | string | identifier | “(“, expression, “)” | “brake”, factor | “yield”, factor | function_call | string_len | string_char ;
+
+
+CONDITIONAL STATEMENTS
+
+if_statement = “intersection”, expression, block, { else_if_statement },  [ “detour”, block ];
+
+else_if_statement = “detour”, “intersection”, expression, block ;
+
+block = “{“ , { statement  | comment }, “}” ;
+
+
+LOOPS
+
+while_statement = “cruise_while”, expression, block ;
+
+for_statement = “lap”, expression, “times”, block ;
+
+
+FUNCTIONS
+
+function_def = "mechanic", identifier, “(“, [parameter_list], “)”, block ; 
+
+parameter_list = type, identifier, { ",", type, identifier } ; 
+
+function_call = identifier, “(“, [argument_list], “)” ; 
+
+argument_list = expression, { ",", expression } ; 
+
+return_statement = "pitstop", expression, "!" ; 
+
+
+STRING OPERATIONS
+
+string_len = "mileage", “(“, expression, “)” ;
+
+string_char = identifier, "seat", "[", expression, "]" ; 
+
+COMMENTS
+
+comment = “bumper sticker”, { any_character_except_newline } ;
+
+
+LEXICAL RULES
+
+digit = “0” | “1” | … | “9” ;
+
+letter = “A” | “B” | … | “Z” | “a” | “b” | … | “z” ;
+
+string_character = any_character_except_quote_or_newline ;
+
