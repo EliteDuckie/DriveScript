@@ -8,6 +8,6 @@
 
 Negation::Negation(ExprPtr e) : operand(std::move(e)) {}
 
-int64_t Negation::interpret(Environment& env) const {
-  return -operand->interpret(env);
+Value Negation::interpret(Environment& env) const {
+  return Value(-operand->interpret(env).asInt());
 }

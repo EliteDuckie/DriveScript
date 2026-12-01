@@ -16,9 +16,7 @@
 /**
  * @brief Builds the AST from the tokens using recursive descent.
  *
- * There is one method per EBNF rule, and each method's body follows its rule:
- * @c {...} becomes a while loop, @c | becomes an if/else on the current
- * token, and a terminal becomes a call to expect().
+ * Each EBNF rule maps to one parsing method in precedence order.
  */
 class Parser {
  public:
@@ -29,7 +27,7 @@ class Parser {
   explicit Parser(std::vector<Token> t);
 
   /**
-   * @brief Parses a whole program. Rule: <tt>program = { statement } ;</tt>
+   * @brief Parses a whole program wrapped in StartEngine / TurnOffEngine.
    * @return The program's AST.
    * @throws CalcError on a syntax error.
    */
@@ -62,35 +60,75 @@ class Parser {
 
   /**
    * @brief Parses one statement.
-   *        Rule: <tt>statement = declaration | assignment | print ;</tt>
    * @return The statement's AST node.
    * @throws CalcError on a syntax error.
    */
   StmtPtr parseStatement();
 
   /**
-   * @brief Parses addition and subtraction.
-   *        Rule: <tt>expression = term, { ( "+" | "-" ), term } ;</tt>
-   *
-   * Building the tree inside the loop makes the operators left-associative.
+   * @brief Parses a brace-delimited block of statements.
+   * @return The list of statements inside the block.
+   * @throws CalcError if braces are missing or unclosed.
+   */
+  std::vector<StmtPtr> parseBlock();
+
+  /**
+   * @brief Parses an intersection / detour intersection / detour conditional.
+   * @return The IfStatement AST node.
+   * @throws CalcError on a syntax error.
+   */
+  StmtPtr parseIfStatement();
+
+  /**
+   * @brief Parses a full expression (entry point for precedence chain).
    * @return The expression's AST node.
    */
   ExprPtr parseExpression();
 
   /**
-   * @brief Parses multiplication and division.
-   *        Rule: <tt>term = factor, { ( "*" | "/" ), factor } ;</tt>
-   *
-   * Because parseExpression() calls parseTerm(), * and / bind tighter than
-   * + and -.
+   * @brief Parses logical OR (split).
+   * @return The expression's AST node.
+   */
+  ExprPtr parseLogicOr();
+
+  /**
+   * @brief Parses logical AND (merge).
+   * @return The expression's AST node.
+   */
+  ExprPtr parseLogicAnd();
+
+  /**
+   * @brief Parses equality comparisons (same_lane, diff_lane).
+   * @return The expression's AST node.
+   */
+  ExprPtr parseEquality();
+
+  /**
+   * @brief Parses ordering comparisons (slower_than, faster_than, etc.).
+   * @return The expression's AST node.
+   */
+  ExprPtr parseRelational();
+
+  /**
+   * @brief Parses addition, string concatenation, and subtraction.
+   * @return The expression's AST node.
+   */
+  ExprPtr parseAdditive();
+
+  /**
+   * @brief Parses multiplication, division, and modulus.
    * @return The term's AST node.
    */
   ExprPtr parseTerm();
 
   /**
-   * @brief Parses a single operand.
-   *        Rule: <tt>factor = number | identifier | "(", expression, ")"
-   *        | "-", factor ;</tt>
+   * @brief Parses unary operators (brake, yield).
+   * @return The unary expression's AST node.
+   */
+  ExprPtr parseUnary();
+
+  /**
+   * @brief Parses a single literal, variable reference, or parenthesized expr.
    * @return The factor's AST node.
    * @throws CalcError if no valid operand is found.
    */

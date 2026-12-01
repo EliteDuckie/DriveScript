@@ -1,15 +1,14 @@
 /**
  * @file Negation.h
- * @brief AST node for unary minus.
+ * @brief AST node for unary minus (brake).
  */
 #ifndef NEGATION_H_INCLUDED
 #define NEGATION_H_INCLUDED
 
-#include <cstdint>
-
 #include "Expression.h"
+#include "Value.h"
 
-/** @brief Unary minus, e.g. @c -x. Grammar: @c "-", @c factor */
+/** @brief Unary minus, e.g. @c brake x. Grammar: @c unary */
 class Negation : public Expression {
  public:
   /**
@@ -21,9 +20,10 @@ class Negation : public Expression {
   /**
    * @brief Evaluates the operand and negates it.
    * @param env The environment in which to evaluate the operand.
-   * @return The negated value.
+   * @return The negated integer Value.
+   * @throws CalcError if the operand is not an integer.
    */
-  int64_t interpret(Environment& env) const override;
+  Value interpret(Environment& env) const override;
 
  private:
   ExprPtr operand;  ///< the value being negated

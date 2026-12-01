@@ -11,11 +11,15 @@
 
 #include "Assignment.h"
 #include "BinaryOperation.h"
+#include "BoolLiteral.h"
 #include "CalcError.h"
 #include "Declaration.h"
+#include "IfStatement.h"
+#include "LogicalNot.h"
 #include "Negation.h"
 #include "NumberLiteral.h"
 #include "PrintStatement.h"
+#include "StringLiteral.h"
 #include "VariableReference.h"
 
 Parser::Parser(std::vector<Token> t) : tokens(std::move(t)) {}
@@ -24,12 +28,11 @@ Program Parser::parseProgram() {
   std::vector<StmtPtr> statements;
 
   expect(TokenType::Start, "StartEngine");
-  
-  while (peek().type != TokenType::Stop) {
-    if(peek().type == TokenType::EndOfFile)
-      throw CalcError(std::string
-        ("Car Crash: Syntax error: expected TurnOffEngine"));
 
+  while (peek().type != TokenType::Stop) {
+    if (peek().type == TokenType::EndOfFile) {
+      throw CalcError("Out of Gas: Syntax error: expected TurnOffEngine");
+    }
     statements.push_back(parseStatement());
   }
 
@@ -49,42 +52,136 @@ const Token& Parser::advance() {
 
 const Token& Parser::expect(TokenType type, const std::string& what) {
   if (peek().type != type) {
-    throw CalcError("Car Crash: Syntax error: expected " + what + " but found '" +
-                    peek().text + "'");
+    throw CalcError("Out of Gas: Syntax error: expected " + what +
+                    " but found '" + peek().text + "'");
   }
   return advance();
 }
 
+std::vector<StmtPtr> Parser::parseBlock() {
+  expect(TokenType::LBrace, "'{'");
+  std::vector<StmtPtr> stmts;
+  while (peek().type != TokenType::RBrace) {
+    if (peek().type == TokenType::EndOfFile ||
+        peek().type == TokenType::Stop) {
+      throw CalcError("Out of Gas: Syntax error: expected '}' to close block");
+    }
+    stmts.push_back(parseStatement());
+  }
+  expect(TokenType::RBrace, "'}'");
+  return stmts;
+}
+
+StmtPtr Parser::parseIfStatement() {
+  expect(TokenType::If, "intersection");
+  std::vector<ExprPtr> conditions;
+  std::vector<std::vector<StmtPtr>> bodies;
+  std::vector<StmtPtr> elseBody;
+
+  conditions.push_back(parseExpression());
+  bodies.push_back(parseBlock());
+
+  while (peek().type == TokenType::Else) {
+    advance();  // consume "detour"
+    if (peek().type == TokenType::If) {
+      advance();  // consume "intersection" (else-if)
+      conditions.push_back(parseExpression());
+      bodies.push_back(parseBlock());
+    } else {
+      elseBody = parseBlock();
+      break;
+    }
+  }
+
+  return std::make_unique<IfStatement>(std::move(conditions),
+                                       std::move(bodies),
+                                       std::move(elseBody));
+}
+
 StmtPtr Parser::parseStatement() {
   if (peek().type == TokenType::IntType ||
-              peek().type == TokenType::BoolType ||
-              peek().type == TokenType::StringType) {  // declaration
+      peek().type == TokenType::BoolType ||
+      peek().type == TokenType::StringType) {
     Token token = advance();
-    
     std::string name = expect(TokenType::Identifier, "a variable name").text;
     expect(TokenType::Equals, "transport");
     ExprPtr value = parseExpression();
     expect(TokenType::Exclamation, "'!'");
     return std::make_unique<Declaration>(name, std::move(value), token.type);
   }
-  if (peek().type == TokenType::Print) {  // print
+  if (peek().type == TokenType::Print) {
     advance();
     ExprPtr value = parseExpression();
     expect(TokenType::Exclamation, "'!'");
     return std::make_unique<PrintStatement>(std::move(value));
   }
-  if (peek().type == TokenType::Identifier) {  // assignment
+  if (peek().type == TokenType::If) {
+    return parseIfStatement();
+  }
+  if (peek().type == TokenType::Identifier) {
     std::string name = advance().text;
     expect(TokenType::Equals, "transport");
     ExprPtr value = parseExpression();
     expect(TokenType::Exclamation, "'!'");
     return std::make_unique<Assignment>(name, std::move(value));
   }
-  throw CalcError("Car Crash: Syntax error: unexpected '" + peek().text +
+  throw CalcError("Out of Gas: Syntax error: unexpected '" + peek().text +
                   "' at start of statement");
 }
 
 ExprPtr Parser::parseExpression() {
+  return parseLogicOr();
+}
+
+ExprPtr Parser::parseLogicOr() {
+  ExprPtr left = parseLogicAnd();
+  while (peek().type == TokenType::Or) {
+    TokenType op = advance().type;
+    ExprPtr right = parseLogicAnd();
+    left = std::make_unique<BinaryOperation>(std::move(left), op,
+                                             std::move(right));
+  }
+  return left;
+}
+
+ExprPtr Parser::parseLogicAnd() {
+  ExprPtr left = parseEquality();
+  while (peek().type == TokenType::And) {
+    TokenType op = advance().type;
+    ExprPtr right = parseEquality();
+    left = std::make_unique<BinaryOperation>(std::move(left), op,
+                                             std::move(right));
+  }
+  return left;
+}
+
+ExprPtr Parser::parseEquality() {
+  ExprPtr left = parseRelational();
+  while (peek().type == TokenType::EqualEqual ||
+         peek().type == TokenType::NotEqual) {
+    TokenType op = advance().type;
+    ExprPtr right = parseRelational();
+    left = std::make_unique<BinaryOperation>(std::move(left), op,
+                                             std::move(right));
+  }
+  return left;
+}
+
+ExprPtr Parser::parseRelational() {
+  ExprPtr left = parseAdditive();
+  while (peek().type == TokenType::Less ||
+         peek().type == TokenType::Greater ||
+         peek().type == TokenType::LessEqual ||
+         peek().type == TokenType::GreaterEqual) {
+    TokenType op = advance().type;
+    ExprPtr right = parseAdditive();
+    left = std::make_unique<BinaryOperation>(std::move(left), op,
+                                             std::move(right));
+  }
+  return left;
+}
+
+ExprPtr Parser::parseAdditive() {
   ExprPtr left = parseTerm();
   while (peek().type == TokenType::Plus || peek().type == TokenType::Minus) {
     TokenType op = advance().type;
@@ -96,14 +193,28 @@ ExprPtr Parser::parseExpression() {
 }
 
 ExprPtr Parser::parseTerm() {
-  ExprPtr left = parseFactor();
-  while (peek().type == TokenType::Multiply || peek().type == TokenType::Divide) {
+  ExprPtr left = parseUnary();
+  while (peek().type == TokenType::Multiply ||
+         peek().type == TokenType::Divide ||
+         peek().type == TokenType::Modulo) {
     TokenType op = advance().type;
-    ExprPtr right = parseFactor();
+    ExprPtr right = parseUnary();
     left = std::make_unique<BinaryOperation>(std::move(left), op,
                                              std::move(right));
   }
   return left;
+}
+
+ExprPtr Parser::parseUnary() {
+  if (peek().type == TokenType::Minus) {
+    advance();
+    return std::make_unique<Negation>(parseUnary());
+  }
+  if (peek().type == TokenType::Not) {
+    advance();
+    return std::make_unique<LogicalNot>(parseUnary());
+  }
+  return parseFactor();
 }
 
 ExprPtr Parser::parseFactor() {
@@ -111,6 +222,18 @@ ExprPtr Parser::parseFactor() {
   if (t.type == TokenType::Number) {
     advance();
     return std::make_unique<NumberLiteral>(std::stoll(t.text));
+  }
+  if (t.type == TokenType::String) {
+    advance();
+    return std::make_unique<StringLiteral>(t.text);
+  }
+  if (t.type == TokenType::TrueLiteral) {
+    advance();
+    return std::make_unique<BoolLiteral>(true);
+  }
+  if (t.type == TokenType::FalseLiteral) {
+    advance();
+    return std::make_unique<BoolLiteral>(false);
   }
   if (t.type == TokenType::Identifier) {
     advance();
@@ -122,10 +245,6 @@ ExprPtr Parser::parseFactor() {
     expect(TokenType::RParen, "')'");
     return inner;
   }
-  if (t.type == TokenType::Minus) {
-    advance();
-    return std::make_unique<Negation>(parseFactor());
-  }
-  throw CalcError("Syntax error: expected a number, variable or '(' but "
-                  "found '" + t.text + "'");
+  throw CalcError("Out of Gas: Syntax error: expected a literal, variable or "
+                  "'(' but found '" + t.text + "'");
 }

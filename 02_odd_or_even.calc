@@ -1,0 +1,12 @@
+StartEngine
+
+bumperSticker Program 2: Odd or Even (change num to test 0, negative, odd, even)
+car num transport 7!
+
+intersection (num neutral 2) same_lane 0 {
+  radio num accelerate " is Even"!
+} detour {
+  radio num accelerate " is Odd"!
+}
+
+TurnOffEngine

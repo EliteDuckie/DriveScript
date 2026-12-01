@@ -10,6 +10,6 @@
 
 VariableReference::VariableReference(const std::string& n) : name(n) {}
 
-int64_t VariableReference::interpret(Environment& env) const {
+Value VariableReference::interpret(Environment& env) const {
   return env.lookup(name);
 }

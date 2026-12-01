@@ -9,8 +9,9 @@
 #ifndef EXPRESSION_H_INCLUDED
 #define EXPRESSION_H_INCLUDED
 
-#include <cstdint>
 #include <memory>
+
+#include "Value.h"
 
 class Environment;
 
@@ -22,9 +23,9 @@ class Expression {
   /**
    * @brief Evaluates this expression.
    * @param env The environment in which to look up variables.
-   * @return The value of the expression.
+   * @return The typed value of the expression.
    */
-  virtual int64_t interpret(Environment& env) const = 0;
+  virtual Value interpret(Environment& env) const = 0;
 };
 
 /** @brief Owning pointer to an expression node. */

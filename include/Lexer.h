@@ -22,10 +22,11 @@ class Lexer {
   /**
    * @brief Scans the whole source.
    *
-   * Whitespace is skipped, and a @c # starts a comment that runs to the end
-   * of the line.
+   * Whitespace is skipped, and @c bumperSticker starts a comment that runs to
+   * the end of the line.
    * @return The tokens, ending with an EndOfFile token.
-   * @throws CalcError if an unrecognized character is found.
+   * @throws CalcError if an unrecognized character or unterminated string is
+   *         found.
    */
   std::vector<Token> tokenize();
 
@@ -40,13 +41,20 @@ class Lexer {
   Token readNumber();
 
   /**
+   * @brief Reads a double-quoted string literal.
+   * @return A String token containing the unquoted text.
+   * @throws CalcError if the string is not closed before newline or EOF.
+   */
+  Token readString();
+
+  /**
    * @brief Reads a word and decides whether it is a keyword or an identifier.
-   * @return A Let, Print or Identifier token.
+   * @return The matching keyword, Comment, or Identifier token.
    */
   Token readWord();
 
   /**
-   * @brief Reads a single-character operator or punctuation mark.
+   * @brief Reads a single-character punctuation mark.
    * @return The matching token.
    * @throws CalcError if the character is not part of the language.
    */

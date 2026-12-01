@@ -6,6 +6,6 @@
 
 NumberLiteral::NumberLiteral(int64_t v) : value(v) {}
 
-int64_t NumberLiteral::interpret(Environment&) const {
-  return value;
+Value NumberLiteral::interpret(Environment&) const {
+  return Value(value);
 }

@@ -10,5 +10,5 @@
 PrintStatement::PrintStatement(ExprPtr e) : expr(std::move(e)) {}
 
 void PrintStatement::execute(Environment& env) const {
-  std::cout << expr->interpret(env) << '\n';
+  std::cout << expr->interpret(env).toString() << '\n';
 }

@@ -1,40 +1,39 @@
 /**
  * @file BinaryOperation.h
- * @brief AST node for a binary arithmetic operation.
+ * @brief AST node for binary arithmetic, string, relational, and logical ops.
  */
 #ifndef BINARY_OPERATION_H_INCLUDED
 #define BINARY_OPERATION_H_INCLUDED
 
-#include <cstdint>
-
 #include "Expression.h"
 #include "Token.h"
+#include "Value.h"
 
 /**
- * @brief A binary arithmetic operation, e.g. @c a+b.
- *        Grammar: @c expression and @c term
+ * @brief A binary operation, e.g. @c a accelerate b or @c a same_lane b.
  */
 class BinaryOperation : public Expression {
  public:
   /**
    * @brief Creates a binary operation.
    * @param l Left operand.
-   * @param o Operator character: + - * /
+   * @param o Operator token type.
    * @param r Right operand.
    */
   BinaryOperation(ExprPtr l, TokenType o, ExprPtr r);
 
   /**
-   * @brief Evaluates both operands, then applies the operator.
+   * @brief Evaluates operands and applies the operator (with short-circuiting
+   *        for logical AND/OR).
    * @param env The environment in which to evaluate the operands.
-   * @return The result of the operation.
-   * @throws CalcError on division by zero.
+   * @return The resulting Value.
+   * @throws CalcError on division/modulo by zero or type mismatch.
    */
-  int64_t interpret(Environment& env) const override;
+  Value interpret(Environment& env) const override;
 
  private:
   ExprPtr left;   ///< left operand
-  TokenType op;        ///< operator character
+  TokenType op;   ///< operator token
   ExprPtr right;  ///< right operand
 };
 

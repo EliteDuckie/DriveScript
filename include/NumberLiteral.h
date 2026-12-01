@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "Expression.h"
+#include "Value.h"
 
 /** @brief A literal number, e.g. 42. Grammar: @c number */
 class NumberLiteral : public Expression {
@@ -21,9 +22,9 @@ class NumberLiteral : public Expression {
   /**
    * @brief Returns the literal's value.
    * @param env Unused.
-   * @return The value given to the constructor.
+   * @return The integer Value given to the constructor.
    */
-  int64_t interpret(Environment& env) const override;
+  Value interpret(Environment& env) const override;
 
  private:
   int64_t value;  ///< the literal's value
