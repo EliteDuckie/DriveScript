@@ -9,7 +9,7 @@
 #include "Statement.h"
 
 /**
- * @brief <tt>print expr;</tt> writes a value to the terminal.
+ * @brief <tt>radio expr!</tt> writes a value to the terminal.
  *        Grammar: @c print
  */
 class PrintStatement : public Statement {
@@ -23,6 +23,7 @@ class PrintStatement : public Statement {
   /**
    * @brief Evaluates the expression and writes it, followed by a newline.
    * @param env The environment in which to evaluate the expression.
+   * @throws CalcError if evaluating the expression fails at runtime.
    */
   void execute(Environment& env) const override;
 

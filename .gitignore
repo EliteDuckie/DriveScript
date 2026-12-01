@@ -24,7 +24,7 @@ include/\#*~
 test/\#*~
 src/\#*~
 docs/\#*~
-.\#~
+.\#*
 include/.\#*~
 test/.\#*~
 src/.\#*~
@@ -57,3 +57,6 @@ obj/
 
 # VS code files
 .vscode/
+
+# JetBrains / CLion files
+.idea/

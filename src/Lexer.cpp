@@ -49,6 +49,7 @@ Token Lexer::readString() {
   ++pos;  // consume opening quote
   std::string value;
   while (pos < src.size() && src[pos] != '"' && src[pos] != '\n') {
+    // Handle backslash escape sequences (\n, \t, and literal escaped chars).
     if (src[pos] == '\\' && pos + 1 < src.size()) {
       ++pos;
       if (src[pos] == 'n') {
@@ -72,6 +73,8 @@ Token Lexer::readString() {
 
 Token Lexer::readWord() {
   size_t start = pos;
+  // Allow '-' and '_' inside words to match hyphenated/snake_case DriveScript
+  // keywords (e.g. up-shift, green-light, same_lane) and identifiers.
   while (pos < src.size() &&
          (std::isalnum(static_cast<unsigned char>(src[pos])) ||
           src[pos] == '_' || src[pos] == '-')) {

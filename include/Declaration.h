@@ -12,7 +12,7 @@
 #include "Token.h"
 
 /**
- * @brief <tt>let x = expr;</tt> creates a new variable.
+ * @brief <tt>type id transport expr!</tt> creates a new typed variable.
  *        Grammar: @c declaration
  */
 class Declaration : public Statement {
@@ -28,14 +28,15 @@ class Declaration : public Statement {
   /**
    * @brief Evaluates the initial value and binds it in the environment.
    * @param env The environment in which to create the variable.
-   * @throws CalcError if the variable is already declared.
+   * @throws CalcError if the variable is already declared in the current scope
+   *         or if the evaluated value does not match the declared type.
    */
   void execute(Environment& env) const override;
 
  private:
   std::string name;  ///< variable being declared
   ExprPtr init;      ///< initial value
-  TokenType type;        ///< variable type
+  TokenType type;    ///< variable type
 };
 
 #endif  // DECLARATION_H_INCLUDED

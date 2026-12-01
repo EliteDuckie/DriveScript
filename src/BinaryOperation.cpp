@@ -35,6 +35,8 @@ Value BinaryOperation::interpret(Environment& env) const {
 
   switch (op) {
     case TokenType::Plus:
+      // If either operand is a string, convert both via toString() to support
+      // concatenating strings with ints/booleans (e.g. num accelerate " Odd").
       if (a.getType() == ValueType::String ||
           b.getType() == ValueType::String) {
         return Value(a.toString() + b.toString());
@@ -65,6 +67,8 @@ Value BinaryOperation::interpret(Environment& env) const {
 
     case TokenType::EqualEqual:
     case TokenType::NotEqual: {
+      // Equality requires matching runtime types, then dispatches by active
+      // ValueType to compare the underlying int, bool, or string values.
       if (a.getType() != b.getType()) {
         throw CalcError("Car Crash: Cannot compare values of different types");
       }

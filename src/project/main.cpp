@@ -1,30 +1,47 @@
 /**
  * @file main.cpp
- * @brief Entry point for the Calc starter interpreter.
+ * @brief Entry point for the DriveScript interpreter.
  *
- * Calc is a worked example of the three stages every project interpreter
- * needs (lexer -> parser -> evaluator) and of the Interpreter design pattern.
- * It deliberately supports very little, so that your group's own language
- * is not already written for you. It has no conditionals, loops, functions,
- * strings or booleans. Adding those is your job.
+ * DriveScript is a driving-themed domain-specific language implemented as a
+ * three-stage tree-walk interpreter (Lexer -> Parser -> Evaluator) using the
+ * Interpreter design pattern. It supports typed values (car/int, bus/bool,
+ * train/string), arithmetic, modulus, relational and logical operators,
+ * block-scoped conditionals, and recursive functions.
  *
  * @par Grammar (EBNF)
  * @verbatim
-   program     = { statement } ;
-   statement   = declaration | assignment | print ;
-   declaration = "let", identifier, "=", expression, ";" ;
-   assignment  = identifier, "=", expression, ";" ;
-   print       = "print", expression, ";" ;
-   expression  = term, { ( "+" | "-" ), term } ;
-   term        = factor, { ( "*" | "/" ), factor } ;
-   factor      = number | identifier | "(", expression, ")" | "-", factor ;
-   identifier  = letter, { letter | digit | "_" } ;
-   number      = digit, { digit } ;
-   comment     = "#", { any character except newline } ;   (ignored)
+   program      = "StartEngine", { statement | comment }, "TurnOffEngine" ;
+   statement    = declaration | assignment | print | if_statement
+                | function_def | return_statement ;
+   declaration  = type, identifier, "transport", expression, "!" ;
+   assignment   = identifier, "transport", expression, "!" ;
+   print        = "radio", expression, "!" ;
+   type         = "car" | "bus" | "train" ;
+   if_statement = "intersection", expression, block,
+                  { "detour", "intersection", expression, block },
+                  [ "detour", block ] ;
+   block        = "{", { statement | comment }, "}" ;
+   function_def = "mechanic", identifier, "(", [ param_list ], ")", block ;
+   param_list   = type, identifier, { ",", type, identifier } ;
+   return_statement = "pitstop", expression, "!" ;
+   expression   = logic_or ;
+   logic_or     = logic_and, { "split", logic_and } ;
+   logic_and    = equality, { "merge", equality } ;
+   equality     = relational, { ( "same_lane" | "diff_lane" ), relational } ;
+   relational   = additive, { ( "slower_than" | "faster_than"
+                  | "slower_match" | "faster_match" ), additive } ;
+   additive     = term, { ( "accelerate" | "brake" ), term } ;
+   term         = unary, { ( "up-shift" | "down-shift" | "neutral" ), unary } ;
+   unary        = ( "brake" | "yield" ), unary | factor ;
+   factor       = number | string | boolean | function_call | identifier
+                | "(", expression, ")" ;
+   function_call = identifier, "(", [ expression, { ",", expression } ], ")" ;
+   boolean      = "green-light" | "red-light" ;
+   comment      = "bumperSticker", { any character except newline } ;
    @endverbatim
  *
- * Precedence: unary minus > * / > + - ; binary operators are
- * left-associative. All values are 64-bit integers.
+ * Precedence (highest to lowest): unary (brake/yield) > up-shift/down-shift/
+ * neutral > accelerate/brake > relational > equality > merge > split.
  */
 #include <fstream>
 #include <iostream>

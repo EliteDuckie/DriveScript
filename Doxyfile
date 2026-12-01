@@ -1,8 +1,8 @@
-# Minimal Doxygen configuration for the Calc starter interpreter.
+# Minimal Doxygen configuration for the DriveScript interpreter.
 # Run with: make docs   (output in docs/code/html/index.html)
 
-PROJECT_NAME           = "Calc"
-PROJECT_BRIEF          = "Starter interpreter demonstrating the Interpreter pattern"
+PROJECT_NAME           = "DriveScript"
+PROJECT_BRIEF          = "Driving-themed DSL interpreter using the Interpreter design pattern"
 OUTPUT_DIRECTORY       = docs/code
 INPUT                  = include src
 FILE_PATTERNS          = *.h *.cpp

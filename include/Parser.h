@@ -103,48 +103,56 @@ class Parser {
   /**
    * @brief Parses a full expression (entry point for precedence chain).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseExpression();
 
   /**
    * @brief Parses logical OR (split).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseLogicOr();
 
   /**
    * @brief Parses logical AND (merge).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseLogicAnd();
 
   /**
    * @brief Parses equality comparisons (same_lane, diff_lane).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseEquality();
 
   /**
    * @brief Parses ordering comparisons (slower_than, faster_than, etc.).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseRelational();
 
   /**
    * @brief Parses addition, string concatenation, and subtraction.
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseAdditive();
 
   /**
    * @brief Parses multiplication, division, and modulus.
    * @return The term's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseTerm();
 
   /**
    * @brief Parses unary operators (brake, yield).
    * @return The unary expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseUnary();
 

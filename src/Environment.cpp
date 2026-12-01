@@ -41,6 +41,7 @@ void Environment::assign(const std::string& name, const Value& value) {
     it->second = value;
     return;
   }
+  // Walk up the enclosing parent chain until the owning scope is found.
   if (parent != nullptr) {
     parent->assign(name, value);
     return;
@@ -54,6 +55,7 @@ Value Environment::lookup(const std::string& name) const {
   if (it != vars.end()) {
     return it->second;
   }
+  // Not declared locally; search enclosing scopes up to the global frame.
   if (parent != nullptr) {
     return parent->lookup(name);
   }
@@ -73,6 +75,7 @@ const FunctionDef* Environment::getFunction(const std::string& name) const {
   if (it != functions.end()) {
     return it->second;
   }
+  // Walk up the parent chain so inner blocks and calls can resolve outer fns.
   if (parent != nullptr) {
     return parent->getFunction(name);
   }
@@ -83,6 +86,7 @@ Environment* Environment::getFunctionScope(const std::string& name) {
   if (functions.count(name) > 0) {
     return this;
   }
+  // Recursively locate the defining scope to preserve lexical scoping on call.
   if (parent != nullptr) {
     return parent->getFunctionScope(name);
   }

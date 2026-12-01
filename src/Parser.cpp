@@ -113,6 +113,7 @@ StmtPtr Parser::parseFunctionDef() {
 
   std::vector<Parameter> params;
   if (peek().type != TokenType::RParen) {
+    // Parse one typed parameter ("type identifier") cleanly for reuse below.
     auto parseParam = [this]() {
       if (!isTypeToken(peek().type)) {
         throw CalcError("Out of Gas: Syntax error: expected a parameter type "
@@ -123,6 +124,7 @@ StmtPtr Parser::parseFunctionDef() {
           expect(TokenType::Identifier, "a parameter name").text;
       return Parameter{paramType, paramName};
     };
+    // Parse the first parameter, then zero or more comma-delimited parameters.
     params.push_back(parseParam());
     while (peek().type == TokenType::Comma) {
       advance();
