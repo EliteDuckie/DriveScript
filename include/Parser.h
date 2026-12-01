@@ -59,6 +59,13 @@ class Parser {
   const Token& expect(TokenType type, const std::string& what);
 
   /**
+   * @brief Checks whether a token represents a DriveScript type keyword.
+   * @param type Token kind to test.
+   * @return true for car (IntType), bus (BoolType), or train (StringType).
+   */
+  static bool isTypeToken(TokenType type);
+
+  /**
    * @brief Parses one statement.
    * @return The statement's AST node.
    * @throws CalcError on a syntax error.
@@ -78,6 +85,20 @@ class Parser {
    * @throws CalcError on a syntax error.
    */
   StmtPtr parseIfStatement();
+
+  /**
+   * @brief Parses a function definition (mechanic).
+   * @return The FunctionDef AST node.
+   * @throws CalcError on a syntax error.
+   */
+  StmtPtr parseFunctionDef();
+
+  /**
+   * @brief Parses a return statement (pitstop).
+   * @return The ReturnStatement AST node.
+   * @throws CalcError on a syntax error.
+   */
+  StmtPtr parseReturnStatement();
 
   /**
    * @brief Parses a full expression (entry point for precedence chain).
@@ -128,11 +149,19 @@ class Parser {
   ExprPtr parseUnary();
 
   /**
-   * @brief Parses a single literal, variable reference, or parenthesized expr.
+   * @brief Parses a literal, function call, variable, or parenthesized expr.
    * @return The factor's AST node.
    * @throws CalcError if no valid operand is found.
    */
   ExprPtr parseFactor();
+
+  /**
+   * @brief Parses the argument list of a function call after its name.
+   * @param name Already-consumed function identifier.
+   * @return The FunctionCall AST node.
+   * @throws CalcError on a syntax error.
+   */
+  ExprPtr parseFunctionCall(const std::string& name);
 };
 
 #endif  // PARSER_H_INCLUDED

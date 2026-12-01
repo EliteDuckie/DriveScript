@@ -106,6 +106,8 @@ Token Lexer::readWord() {
   if (word == "yield") return {TokenType::Not, word};
   if (word == "intersection") return {TokenType::If, word};
   if (word == "detour") return {TokenType::Else, word};
+  if (word == "mechanic") return {TokenType::Mechanic, word};
+  if (word == "pitstop") return {TokenType::Pitstop, word};
   if (word == "transport") return {TokenType::Equals, word};
   if (word == "radio") return {TokenType::Print, word};
   if (word == "StartEngine") return {TokenType::Start, word};
@@ -121,6 +123,7 @@ Token Lexer::readSymbol() {
     case ')': return {TokenType::RParen, ")"};
     case '{': return {TokenType::LBrace, "{"};
     case '}': return {TokenType::RBrace, "}"};
+    case ',': return {TokenType::Comma, ","};
     case '!': return {TokenType::Exclamation, "!"};
     default:
       throw CalcError(std::string(

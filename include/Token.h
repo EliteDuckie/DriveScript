@@ -34,11 +34,14 @@ enum class TokenType {
   Not,           ///< "yield"
   If,            ///< keyword "intersection"
   Else,          ///< keyword "detour"
+  Mechanic,      ///< keyword "mechanic" (function definition)
+  Pitstop,       ///< keyword "pitstop" (return)
   Equals,        ///< "transport" (assignment '=')
   LParen,        ///< "("
   RParen,        ///< ")"
   LBrace,        ///< "{"
   RBrace,        ///< "}"
+  Comma,         ///< ","
   Exclamation,   ///< "!" (end of statement)
   Start,         ///< keyword "StartEngine" marks beginning of program
   Stop,          ///< keyword "TurnOffEngine" marks end of program

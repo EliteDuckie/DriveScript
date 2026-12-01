@@ -8,6 +8,8 @@
 #include <utility>
 #include <vector>
 
+#include "Environment.h"
+
 IfStatement::IfStatement(std::vector<ExprPtr> conds,
                          std::vector<std::vector<StmtPtr>> bodies,
                          std::vector<StmtPtr> elseStmts)
@@ -18,13 +20,17 @@ IfStatement::IfStatement(std::vector<ExprPtr> conds,
 void IfStatement::execute(Environment& env) const {
   for (size_t i = 0; i < conditions.size(); ++i) {
     if (conditions[i]->interpret(env).asBool()) {
+      Environment blockEnv(&env);
       for (const auto& stmt : bodies[i]) {
-        stmt->execute(env);
+        stmt->execute(blockEnv);
       }
       return;
     }
   }
-  for (const auto& stmt : elseBody) {
-    stmt->execute(env);
+  if (!elseBody.empty()) {
+    Environment blockEnv(&env);
+    for (const auto& stmt : elseBody) {
+      stmt->execute(blockEnv);
+    }
   }
 }
