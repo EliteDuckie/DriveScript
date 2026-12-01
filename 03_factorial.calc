@@ -10,9 +10,9 @@ mechanic factorial(car n) {
 }
 
 car standard_result transport factorial(4)!
-radio standard_result!  bumperSticker 24
+radio standard_result accelerate " is factorial of 4"!  bumperSticker 24
 
 car edge_result transport factorial(0)!
-radio edge_result!      bumperSticker 1
+radio edge_result accelerate " is factorial of 0"!      bumperSticker 1
 
 TurnOffEngine
