@@ -1,0 +1,18 @@
+StartEngine
+
+bumperSticker Program 3: Recursive Factorial in DriveScript
+
+mechanic factorial(car n) {
+  intersection n slower_match 1 {
+    pitstop 1!
+  }
+  pitstop n up-shift factorial(n brake 1)!
+}
+
+car standard_result transport factorial(4)!
+radio standard_result!  bumperSticker 24
+
+car edge_result transport factorial(0)!
+radio edge_result!      bumperSticker 1
+
+TurnOffEngine

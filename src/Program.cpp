@@ -7,10 +7,17 @@
 #include <utility>
 #include <vector>
 
+#include "CalcError.h"
+#include "ReturnStatement.h"
+
 Program::Program(std::vector<StmtPtr> s) : statements(std::move(s)) {}
 
 void Program::run(Environment& env) const {
-  for (const auto& stmt : statements) {
-    stmt->execute(env);
+  try {
+    for (const auto& stmt : statements) {
+      stmt->execute(env);
+    }
+  } catch (const ReturnSignal&) {
+    throw CalcError("Car Crash: pitstop used outside of a function");
   }
 }

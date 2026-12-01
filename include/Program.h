@@ -1,6 +1,6 @@
 /**
  * @file Program.h
- * @brief Root of the AST: a whole Calc program.
+ * @brief Root of the AST: a whole DriveScript program.
  */
 #ifndef PROGRAM_H_INCLUDED
 #define PROGRAM_H_INCLUDED
@@ -24,6 +24,8 @@ class Program {
   /**
    * @brief Runs every statement in order.
    * @param env The program's environment.
+   * @throws CalcError if a top-level @c pitstop is executed outside a function
+   *         or if any statement fails at runtime.
    */
   void run(Environment& env) const;
 

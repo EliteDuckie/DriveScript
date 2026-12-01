@@ -14,11 +14,14 @@
 #include "BoolLiteral.h"
 #include "CalcError.h"
 #include "Declaration.h"
+#include "FunctionCall.h"
+#include "FunctionDef.h"
 #include "IfStatement.h"
 #include "LogicalNot.h"
 #include "Negation.h"
 #include "NumberLiteral.h"
 #include "PrintStatement.h"
+#include "ReturnStatement.h"
 #include "StringLiteral.h"
 #include "VariableReference.h"
 
@@ -56,6 +59,11 @@ const Token& Parser::expect(TokenType type, const std::string& what) {
                     " but found '" + peek().text + "'");
   }
   return advance();
+}
+
+bool Parser::isTypeToken(TokenType type) {
+  return type == TokenType::IntType || type == TokenType::BoolType ||
+         type == TokenType::StringType;
 }
 
 std::vector<StmtPtr> Parser::parseBlock() {
@@ -98,10 +106,47 @@ StmtPtr Parser::parseIfStatement() {
                                        std::move(elseBody));
 }
 
+StmtPtr Parser::parseFunctionDef() {
+  expect(TokenType::Mechanic, "mechanic");
+  std::string name = expect(TokenType::Identifier, "a function name").text;
+  expect(TokenType::LParen, "'('");
+
+  std::vector<Parameter> params;
+  if (peek().type != TokenType::RParen) {
+    // Parse one typed parameter ("type identifier") cleanly for reuse below.
+    auto parseParam = [this]() {
+      if (!isTypeToken(peek().type)) {
+        throw CalcError("Out of Gas: Syntax error: expected a parameter type "
+                        "but found '" + peek().text + "'");
+      }
+      TokenType paramType = advance().type;
+      std::string paramName =
+          expect(TokenType::Identifier, "a parameter name").text;
+      return Parameter{paramType, paramName};
+    };
+    // Parse the first parameter, then zero or more comma-delimited parameters.
+    params.push_back(parseParam());
+    while (peek().type == TokenType::Comma) {
+      advance();
+      params.push_back(parseParam());
+    }
+  }
+
+  expect(TokenType::RParen, "')'");
+  std::vector<StmtPtr> body = parseBlock();
+  return std::make_unique<FunctionDef>(name, std::move(params),
+                                       std::move(body));
+}
+
+StmtPtr Parser::parseReturnStatement() {
+  expect(TokenType::Pitstop, "pitstop");
+  ExprPtr value = parseExpression();
+  expect(TokenType::Exclamation, "'!'");
+  return std::make_unique<ReturnStatement>(std::move(value));
+}
+
 StmtPtr Parser::parseStatement() {
-  if (peek().type == TokenType::IntType ||
-      peek().type == TokenType::BoolType ||
-      peek().type == TokenType::StringType) {
+  if (isTypeToken(peek().type)) {
     Token token = advance();
     std::string name = expect(TokenType::Identifier, "a variable name").text;
     expect(TokenType::Equals, "transport");
@@ -117,6 +162,12 @@ StmtPtr Parser::parseStatement() {
   }
   if (peek().type == TokenType::If) {
     return parseIfStatement();
+  }
+  if (peek().type == TokenType::Mechanic) {
+    return parseFunctionDef();
+  }
+  if (peek().type == TokenType::Pitstop) {
+    return parseReturnStatement();
   }
   if (peek().type == TokenType::Identifier) {
     std::string name = advance().text;
@@ -236,8 +287,12 @@ ExprPtr Parser::parseFactor() {
     return std::make_unique<BoolLiteral>(false);
   }
   if (t.type == TokenType::Identifier) {
-    advance();
-    return std::make_unique<VariableReference>(t.text);
+    // LL(1) lookahead: identifier followed by '(' is a function call.
+    std::string name = advance().text;
+    if (peek().type == TokenType::LParen) {
+      return parseFunctionCall(name);
+    }
+    return std::make_unique<VariableReference>(name);
   }
   if (t.type == TokenType::LParen) {
     advance();
@@ -247,4 +302,18 @@ ExprPtr Parser::parseFactor() {
   }
   throw CalcError("Out of Gas: Syntax error: expected a literal, variable or "
                   "'(' but found '" + t.text + "'");
+}
+
+ExprPtr Parser::parseFunctionCall(const std::string& name) {
+  expect(TokenType::LParen, "'('");
+  std::vector<ExprPtr> args;
+  if (peek().type != TokenType::RParen) {
+    args.push_back(parseExpression());
+    while (peek().type == TokenType::Comma) {
+      advance();
+      args.push_back(parseExpression());
+    }
+  }
+  expect(TokenType::RParen, "')'");
+  return std::make_unique<FunctionCall>(name, std::move(args));
 }

@@ -59,6 +59,13 @@ class Parser {
   const Token& expect(TokenType type, const std::string& what);
 
   /**
+   * @brief Checks whether a token represents a DriveScript type keyword.
+   * @param type Token kind to test.
+   * @return true for car (IntType), bus (BoolType), or train (StringType).
+   */
+  static bool isTypeToken(TokenType type);
+
+  /**
    * @brief Parses one statement.
    * @return The statement's AST node.
    * @throws CalcError on a syntax error.
@@ -80,59 +87,89 @@ class Parser {
   StmtPtr parseIfStatement();
 
   /**
+   * @brief Parses a function definition (mechanic).
+   * @return The FunctionDef AST node.
+   * @throws CalcError on a syntax error.
+   */
+  StmtPtr parseFunctionDef();
+
+  /**
+   * @brief Parses a return statement (pitstop).
+   * @return The ReturnStatement AST node.
+   * @throws CalcError on a syntax error.
+   */
+  StmtPtr parseReturnStatement();
+
+  /**
    * @brief Parses a full expression (entry point for precedence chain).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseExpression();
 
   /**
    * @brief Parses logical OR (split).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseLogicOr();
 
   /**
    * @brief Parses logical AND (merge).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseLogicAnd();
 
   /**
    * @brief Parses equality comparisons (same_lane, diff_lane).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseEquality();
 
   /**
    * @brief Parses ordering comparisons (slower_than, faster_than, etc.).
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseRelational();
 
   /**
    * @brief Parses addition, string concatenation, and subtraction.
    * @return The expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseAdditive();
 
   /**
    * @brief Parses multiplication, division, and modulus.
    * @return The term's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseTerm();
 
   /**
    * @brief Parses unary operators (brake, yield).
    * @return The unary expression's AST node.
+   * @throws CalcError on a syntax error.
    */
   ExprPtr parseUnary();
 
   /**
-   * @brief Parses a single literal, variable reference, or parenthesized expr.
+   * @brief Parses a literal, function call, variable, or parenthesized expr.
    * @return The factor's AST node.
    * @throws CalcError if no valid operand is found.
    */
   ExprPtr parseFactor();
+
+  /**
+   * @brief Parses the argument list of a function call after its name.
+   * @param name Already-consumed function identifier.
+   * @return The FunctionCall AST node.
+   * @throws CalcError on a syntax error.
+   */
+  ExprPtr parseFunctionCall(const std::string& name);
 };
 
 #endif  // PARSER_H_INCLUDED

@@ -27,16 +27,17 @@ class IfStatement : public Statement {
               std::vector<StmtPtr> elseStmts);
 
   /**
-   * @brief Evaluates conditions in order and executes the first matching body.
-   * @param env The environment in which to evaluate conditions and statements.
+   * @brief Evaluates conditions in order and executes the first matching body
+   *        inside a child Environment scope.
+   * @param env The enclosing environment.
    * @throws CalcError if a condition does not evaluate to a boolean.
    */
   void execute(Environment& env) const override;
 
  private:
-  std::vector<ExprPtr> conditions;          ///< if / else-if conditions
+  std::vector<ExprPtr> conditions;           ///< if / else-if conditions
   std::vector<std::vector<StmtPtr>> bodies;  ///< bodies matching conditions
-  std::vector<StmtPtr> elseBody;            ///< optional else statements
+  std::vector<StmtPtr> elseBody;             ///< optional else statements
 };
 
 #endif  // IF_STATEMENT_H_INCLUDED

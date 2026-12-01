@@ -18,12 +18,15 @@ class Environment;
 /** @brief Abstract base for every AST node that produces a value. */
 class Expression {
  public:
+  /** @brief Virtual destructor for polymorphic AST deletion. */
   virtual ~Expression() = default;
 
   /**
    * @brief Evaluates this expression.
    * @param env The environment in which to look up variables.
    * @return The typed value of the expression.
+   * @throws CalcError on runtime evaluation errors (e.g. undeclared variable,
+   *         type mismatch, division/modulo by zero, or invalid function call).
    */
   virtual Value interpret(Environment& env) const = 0;
 };

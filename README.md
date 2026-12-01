@@ -1,51 +1,155 @@
-# Calc: starter interpreter for the CPSC 3740 DSL project (C++)
+# DriveScript: CPSC 3740 DSL Interpreter (C++)
 
-Last Updated: 2026-10-30
+## 1. Language Overview
 
-Calc is a tiny calculator language. It is a worked example of a lexer, a
-recursive-descent parser, and an evaluator built with the Interpreter pattern.
-It deliberately leaves out conditionals, loops, functions, strings, and
-scoping; designing those for your own language is your job.
+**DriveScript** is a driving-themed Domain-Specific Language (DSL) implemented
+in C++14 as a three-stage tree-walk interpreter (`Lexer -> Parser -> Evaluator`)
+following the **Interpreter design pattern**.
 
-## Building and running
+Programs open with `StartEngine` and close with `TurnOffEngine`, statements end
+with `!`, and single-line comments begin with `bumperSticker`.
 
+| Concept | DriveScript Keyword / Syntax |
+| :--- | :--- |
+| Types | `car` (64-bit int), `bus` (boolean), `train` (string) |
+| Boolean literals | `green-light` (`true`), `red-light` (`false`) |
+| Assignment / Print | `transport` (`=`), `radio` (print) |
+| Arithmetic & Modulus | `accelerate` (`+` / concat), `brake` (`-`), `up-shift` (`*`), `down-shift` (`/`), `neutral` (`%`) |
+| Relational operators | `same_lane` (`==`), `diff_lane` (`!=`), `slower_than` (`<`), `faster_than` (`>`), `slower_match` (`<=`), `faster_match` (`>=`) |
+| Logical operators | `merge` (`&&`), `split` (`||`), `yield` (`!`) |
+| Conditionals | `intersection`, `detour intersection`, `detour` |
+| Functions & Return | `mechanic name(params) { ... }`, `pitstop expr!` |
+
+---
+
+## 2. Prerequisites
+
+The `Makefile` and `.gitlab-ci.yml` target Linux/Ubuntu with:
+
+- **C++ compiler:** `g++` supporting `-std=c++14`
+- **Build tool:** `make`
+- **Documentation (optional):** `doxygen` (for `make docs`)
+- **Quality checks (optional / CI):** `cpplint`, `cppcheck`, `valgrind`
+
+---
+
+## 3. Building the Interpreter
+
+From the repository root:
+
+```bash
+make                # compiles the interpreter into ./calc
+make clean          # removes ./calc, object files, temporary files, and docs/code
+make clean && make  # clean rebuild from scratch
 ```
-make            # builds ./calc
-make run        # runs ./calc example.calc
-./calc FILE     # runs any Calc program
-make docs       # generates documentation in docs/code/html
-make clean      # removes the executable, temporary files and documentation
+
+The generated executable is `./calc` (configured via `PROJECT = calc` in `Makefile`).
+
+---
+
+## 4. Running the Interpreter
+
+Pass any DriveScript source file as the single CLI argument:
+
+```bash
+./calc <path-to-file>
 ```
 
-## Checks (also run by the GitLab pipeline)
+You can also run the bundled arithmetic sample via:
 
-```
-make style      # cpplint
-make static     # cppcheck
-make memcheck   # valgrind, running the sample program
-make all        # all three
+```bash
+make run            # runs ./calc example.calc
 ```
 
-Notes:
+---
 
-* The Makefile and .gitlab-ci.yml files are set up to run on Ubuntu.
-* The .gitlab-ci.yml file uses the targets in the Makefile.
-* These are the tools/commands/apps used:
-  * Compiler: g++
-  * Version: c++14
-  * Style Check: cpplint 1.6.1
-  * Static Check: cppcheck 1.90
-  * Memory Check: valgrind
-  * Documentation: doxygen
+## 5. Running the Demonstration Programs
 
-Certain assumptions have been made:
-* One repo contains the files for one project.
-* All header files for the project are found in <code>include/</code> and named <code>*.h</code>, every class must have a header file and the name of the file starts with a capital letter.
-* All project source files for the project are named <code>*.cpp</code>.
-  * Any needed source files that correspond to header files are found in <code>src/</code>.
-  * There is a <code>main.cpp</code> found in <code>src/project/</code>.
-* Design documents go in <code>docs/design/</code>.
+### Program 1: Hello World (`01_hello_world.calc`)
 
-When you rename the project for your own language, change `PROJECT` in the
-Makefile, the `buildProject` job in .gitlab-ci.yml, and the executable name
-in .gitignore.
+Demonstrates string literals (`train`), variable binding (`transport`), and output (`radio`).
+
+```bash
+./calc 01_hello_world.calc
+```
+
+Expected output:
+
+```text
+Hello World
+```
+
+### Program 2: Odd or Even (`02_odd_or_even.calc`)
+
+Demonstrates modulus (`neutral`), equality comparison (`same_lane`), string concatenation (`accelerate`), and `intersection` / `detour` branching.
+
+```bash
+./calc 02_odd_or_even.calc
+```
+
+Expected output (with the default `car num transport 7!`):
+
+```text
+7 is Odd
+```
+
+To test other cases (even, `0`, or negative numbers), edit line 4 of `02_odd_or_even.calc` (e.g., `car num transport 8!`, `car num transport 0!`, or `car num transport brake 4!`) and re-run `./calc 02_odd_or_even.calc`.
+
+### Program 3: Recursive Factorial (`03_factorial.calc`)
+
+Demonstrates `mechanic` function definitions, recursion, lexical scope isolation, `intersection` with `slower_match`, and `pitstop` return unwinding.
+
+```bash
+./calc 03_factorial.calc
+```
+
+Expected output (computes `factorial(4)` and the edge case `factorial(0)`):
+
+```text
+24
+1
+```
+
+To test additional inputs (such as `1!`, `5!`, or `10!`), edit lines 12–16 of `03_factorial.calc` (for example, changing `factorial(4)` to `factorial(5)` -> `120` or `factorial(10)` -> `3628800`, or adding `radio factorial(1)!` -> `1`) and re-run `./calc 03_factorial.calc`.
+
+---
+
+## 6. Testing Error Handling
+
+All lexical, syntax, and runtime errors throw `CalcError`, which `main()` catches and prints cleanly to `stderr` with exit status `1` (never crashing with an unhandled exception):
+
+- **Syntax / lexical errors:** Unexpected characters (`Engine Failure`), missing `TurnOffEngine`, missing `!`, or unterminated string literals (`Out of Gas`).
+- **Scope & variable errors:** Referencing or assigning to an undeclared variable, or redeclaring a variable in the same scope (`Car Crash`).
+- **Type errors:** Assigning/declaring a mismatched type, passing a mismatched argument type to a function, or using a non-boolean expression in an `intersection` condition.
+- **Function & arithmetic errors:** Calling an undefined function, passing too few or too many arguments, exiting a function without a `pitstop`, executing `pitstop` at top level outside any function, or dividing/modulo by zero.
+
+---
+
+## 7. Generating Documentation & Running Checks
+
+```bash
+make docs      # generates Doxygen HTML docs in docs/code/html/index.html
+make style     # runs cpplint across include/, src/, and src/project/
+make static    # runs cppcheck static analysis
+make memcheck  # runs valgrind on example.calc
+make all       # runs static, style, and memcheck
+```
+
+---
+
+## 8. Project Structure
+
+```text
+.
+├── include/            # Header files (*.h), one class per file (AST, Lexer, Parser, Value, Environment)
+├── src/                # Implementation files (*.cpp) corresponding to include/*.h
+│   └── project/
+│       └── main.cpp    # CLI entry point (reads file, runs Lexer -> Parser -> Program)
+├── 01_hello_world.calc # Demo Program 1: Hello World
+├── 02_odd_or_even.calc # Demo Program 2: Odd or Even
+├── 03_factorial.calc   # Demo Program 3: Recursive Factorial
+├── example.calc        # Basic arithmetic sample program
+├── Makefile            # Build, run, docs, style, static, and memcheck targets
+├── Doxyfile            # Doxygen configuration (outputs to docs/code/)
+└── CPPLINT.cfg         # cpplint style rules
+```

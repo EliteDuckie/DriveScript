@@ -49,6 +49,7 @@ Token Lexer::readString() {
   ++pos;  // consume opening quote
   std::string value;
   while (pos < src.size() && src[pos] != '"' && src[pos] != '\n') {
+    // Handle backslash escape sequences (\n, \t, and literal escaped chars).
     if (src[pos] == '\\' && pos + 1 < src.size()) {
       ++pos;
       if (src[pos] == 'n') {
@@ -72,6 +73,8 @@ Token Lexer::readString() {
 
 Token Lexer::readWord() {
   size_t start = pos;
+  // Allow '-' and '_' inside words to match hyphenated/snake_case DriveScript
+  // keywords (e.g. up-shift, green-light, same_lane) and identifiers.
   while (pos < src.size() &&
          (std::isalnum(static_cast<unsigned char>(src[pos])) ||
           src[pos] == '_' || src[pos] == '-')) {
@@ -106,6 +109,8 @@ Token Lexer::readWord() {
   if (word == "yield") return {TokenType::Not, word};
   if (word == "intersection") return {TokenType::If, word};
   if (word == "detour") return {TokenType::Else, word};
+  if (word == "mechanic") return {TokenType::Mechanic, word};
+  if (word == "pitstop") return {TokenType::Pitstop, word};
   if (word == "transport") return {TokenType::Equals, word};
   if (word == "radio") return {TokenType::Print, word};
   if (word == "StartEngine") return {TokenType::Start, word};
@@ -121,6 +126,7 @@ Token Lexer::readSymbol() {
     case ')': return {TokenType::RParen, ")"};
     case '{': return {TokenType::LBrace, "{"};
     case '}': return {TokenType::RBrace, "}"};
+    case ',': return {TokenType::Comma, ","};
     case '!': return {TokenType::Exclamation, "!"};
     default:
       throw CalcError(std::string(

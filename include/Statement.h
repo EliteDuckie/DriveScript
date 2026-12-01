@@ -16,11 +16,14 @@ class Environment;
 /** @brief Abstract base for every AST node that performs an action. */
 class Statement {
  public:
+  /** @brief Virtual destructor for polymorphic AST deletion. */
   virtual ~Statement() = default;
 
   /**
    * @brief Performs this statement.
    * @param env The environment in which to read and write variables.
+   * @throws CalcError on runtime execution errors (e.g. redeclaration,
+   *         undeclared variable, type mismatch, or non-boolean condition).
    */
   virtual void execute(Environment& env) const = 0;
 };
