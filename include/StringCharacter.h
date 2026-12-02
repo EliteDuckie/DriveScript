@@ -8,7 +8,6 @@
 
 class StringCharacter : public Expression {
  public:
- 
   StringCharacter(const std::string& name, ExprPtr index);
 
   Value interpret(Environment& env) const override;

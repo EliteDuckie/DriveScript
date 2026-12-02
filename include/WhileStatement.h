@@ -19,4 +19,4 @@ class WhileStatement : public Statement {
   std::vector<StmtPtr> body;
 };
 
-#endif 
+#endif

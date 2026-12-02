@@ -9,7 +9,6 @@
 
 class StringLength : public Expression {
  public:
- 
   explicit StringLength(ExprPtr operand);
 
   Value interpret(Environment& env) const override;

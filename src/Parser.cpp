@@ -113,7 +113,8 @@ StmtPtr Parser::parseWhileStatement() {
   expect(TokenType::While, "cruise_while");
   ExprPtr condition = parseExpression();
   std::vector<StmtPtr> body = parseBlock();
-  return std::make_unique<WhileStatement>(std::move(condition), std::move(body));
+  return std::make_unique<WhileStatement>(std::move(condition),
+                                          std::move(body));
 }
 
 StmtPtr Parser::parseFunctionDef() {
