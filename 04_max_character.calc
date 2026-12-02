@@ -1,0 +1,34 @@
+StartEngine
+bumperSticker Ties go to the character that appears first.
+train text transport "vehicle"!
+car length transport mileage(text)!
+
+intersection length same_lane 0 {
+  radio "No characters to count"!
+} detour {
+  train best transport ""!
+  car best_count transport 0!
+  car i transport 0!
+
+  cruise_while i slower_than length {
+    train candidate transport text seat [i]!
+    car count transport 0!
+    car j transport 0!
+
+    cruise_while j slower_than length {
+      intersection (text seat [j]) same_lane candidate {
+        count transport count accelerate 1!
+      }
+      j transport j accelerate 1!
+    }
+
+    intersection count faster_than best_count {
+      best transport candidate!
+      best_count transport count!
+    }
+    i transport i accelerate 1!
+  }
+
+  radio best accelerate " occurs " accelerate best_count accelerate " times"!
+}
+TurnOffEngine

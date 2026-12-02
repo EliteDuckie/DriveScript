@@ -17,6 +17,7 @@ enum class TokenType {
   IntType,       ///< keyword "car"
   BoolType,      ///< keyword "bus"
   StringType,    ///< keyword "train"
+  Mileage,       ///< keyword "mileage"
   Print,         ///< keyword "radio"
   Plus,          ///< "accelerate"
   Minus,         ///< "brake"
@@ -34,6 +35,10 @@ enum class TokenType {
   Not,           ///< "yield"
   If,            ///< keyword "intersection"
   Else,          ///< keyword "detour"
+  While,         ///< keyword "cruise_while"
+  Seat,          ///< keyword "seat"
+  LBracket,      ///< keyword "["
+  RBracket,      ///< keyword "]"
   Mechanic,      ///< keyword "mechanic" (function definition)
   Pitstop,       ///< keyword "pitstop" (return)
   Equals,        ///< "transport" (assignment '=')

@@ -22,8 +22,11 @@
 #include "NumberLiteral.h"
 #include "PrintStatement.h"
 #include "ReturnStatement.h"
+#include "StringLength.h"
+#include "StringCharacter.h"
 #include "StringLiteral.h"
 #include "VariableReference.h"
+#include "WhileStatement.h"
 
 Parser::Parser(std::vector<Token> t) : tokens(std::move(t)) {}
 
@@ -106,6 +109,13 @@ StmtPtr Parser::parseIfStatement() {
                                        std::move(elseBody));
 }
 
+StmtPtr Parser::parseWhileStatement() {
+  expect(TokenType::While, "cruise_while");
+  ExprPtr condition = parseExpression();
+  std::vector<StmtPtr> body = parseBlock();
+  return std::make_unique<WhileStatement>(std::move(condition), std::move(body));
+}
+
 StmtPtr Parser::parseFunctionDef() {
   expect(TokenType::Mechanic, "mechanic");
   std::string name = expect(TokenType::Identifier, "a function name").text;
@@ -176,6 +186,9 @@ StmtPtr Parser::parseStatement() {
     expect(TokenType::Exclamation, "'!'");
     return std::make_unique<Assignment>(name, std::move(value));
   }
+  if (peek().type == TokenType::While) {
+  return parseWhileStatement();
+}
   throw CalcError("Out of Gas: Syntax error: unexpected '" + peek().text +
                   "' at start of statement");
 }
@@ -270,6 +283,13 @@ ExprPtr Parser::parseUnary() {
 
 ExprPtr Parser::parseFactor() {
   const Token& t = peek();
+  if (t.type == TokenType::Mileage) {
+    advance();
+    expect(TokenType::LParen, "'('");
+    ExprPtr operand = parseExpression();
+    expect(TokenType::RParen, "')'");
+    return std::make_unique<StringLength>(std::move(operand));
+  }
   if (t.type == TokenType::Number) {
     advance();
     return std::make_unique<NumberLiteral>(std::stoll(t.text));
@@ -292,6 +312,13 @@ ExprPtr Parser::parseFactor() {
     if (peek().type == TokenType::LParen) {
       return parseFunctionCall(name);
     }
+    if (peek().type == TokenType::Seat) {
+      advance();  // Consume "seat".
+      expect(TokenType::LBracket, "'['");
+      ExprPtr index = parseExpression();
+      expect(TokenType::RBracket, "']'");
+    return std::make_unique<StringCharacter>(name, std::move(index));
+  }
     return std::make_unique<VariableReference>(name);
   }
   if (t.type == TokenType::LParen) {

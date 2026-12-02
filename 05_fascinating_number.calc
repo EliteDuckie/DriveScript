@@ -1,0 +1,49 @@
+StartEngine
+
+mechanic is_fascinating(car number) {
+
+    bumperSticker input needs to be 3 digits long to be fascinating
+  intersection number slower_than 100 split number faster_than 999 {
+    pitstop red-light!
+  }
+
+  train combined transport "" accelerate number
+      accelerate (number up-shift 2)
+      accelerate (number up-shift 3)!
+  car length transport mileage(combined)!
+
+  intersection length diff_lane 9 {
+    pitstop red-light!
+  }
+
+  car digit transport 1!
+  cruise_while digit slower_match 9 {
+    train target transport "" accelerate digit!
+    car count transport 0!
+    car index transport 0!
+
+    cruise_while index slower_than length {
+      intersection (combined seat [index]) same_lane target {
+        count transport count accelerate 1!
+      }
+      index transport index accelerate 1!
+    }
+
+    intersection count diff_lane 1 {
+      pitstop red-light!
+    }
+    digit transport digit accelerate 1!
+  }
+
+  pitstop green-light!
+}
+
+car number transport 192!
+
+intersection is_fascinating(number) {
+  radio number accelerate " is fascinating"!
+} detour {
+  radio number accelerate " is not fascinating"!
+}
+
+TurnOffEngine

@@ -100,6 +100,10 @@ class Parser {
    */
   StmtPtr parseReturnStatement();
 
+
+
+  StmtPtr parseWhileStatement();
+
   /**
    * @brief Parses a full expression (entry point for precedence chain).
    * @return The expression's AST node.
@@ -157,7 +161,7 @@ class Parser {
   ExprPtr parseUnary();
 
   /**
-   * @brief Parses a literal, function call, variable, or parenthesized expr.
+   * @brief Parses a literal, call, variable, mileage, or grouped expression.
    * @return The factor's AST node.
    * @throws CalcError if no valid operand is found.
    */

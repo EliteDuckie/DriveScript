@@ -91,6 +91,7 @@ Token Lexer::readWord() {
   if (word == "car") return {TokenType::IntType, word};
   if (word == "bus") return {TokenType::BoolType, word};
   if (word == "train") return {TokenType::StringType, word};
+  if (word == "mileage") return {TokenType::Mileage, word};
   if (word == "green-light") return {TokenType::TrueLiteral, word};
   if (word == "red-light") return {TokenType::FalseLiteral, word};
   if (word == "accelerate") return {TokenType::Plus, word};
@@ -115,6 +116,8 @@ Token Lexer::readWord() {
   if (word == "radio") return {TokenType::Print, word};
   if (word == "StartEngine") return {TokenType::Start, word};
   if (word == "TurnOffEngine") return {TokenType::Stop, word};
+  if (word == "cruise_while") return {TokenType::While, word};
+  if (word == "seat") return {TokenType::Seat, word};
 
   return {TokenType::Identifier, word};
 }
@@ -126,6 +129,8 @@ Token Lexer::readSymbol() {
     case ')': return {TokenType::RParen, ")"};
     case '{': return {TokenType::LBrace, "{"};
     case '}': return {TokenType::RBrace, "}"};
+    case '[': return {TokenType::LBracket, "["};
+    case ']': return {TokenType::RBracket, "]"};
     case ',': return {TokenType::Comma, ","};
     case '!': return {TokenType::Exclamation, "!"};
     default:
