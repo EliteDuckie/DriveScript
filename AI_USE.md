@@ -1,3 +1,7 @@
 Vova Voronin
-    Used Ai for explanations on how to add while loop, support for character access in the string and string lenght.
+    Used Ai for explanations on how to add while loop, support for character access in the string and string length.
     I also asked for a c++ program of fascinating numbers and replicated it in our language.
+
+Ivana Bilicic:
+    I used AI to ensure that the ambiguity and recursive problems within our EBNF were properly fixed. Also, I used
+    it to double check that all of the updates to the grammar were aligned with the proposal feedback.
