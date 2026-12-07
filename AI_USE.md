@@ -5,3 +5,6 @@ Vova Voronin
 Ivana Bilicic:
     I used AI to ensure that the ambiguity and recursive problems within our EBNF were properly fixed. Also, I used
     it to double check that all of the updates to the grammar were aligned with the proposal feedback.
+
+Ivan He:
+    Used AI to check that the project matches the outline, fix code issues, find edge cases, and update missing Doxygen comments.

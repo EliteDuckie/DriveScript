@@ -6,6 +6,7 @@
 #include "StringCharacter.h"
 
 #include <cstdint>
+#include <string>
 #include <utility>
 
 #include "CalcError.h"

@@ -2,7 +2,7 @@ StartEngine
 
 mechanic is_fascinating(car number) {
 
-    bumperSticker input needs to be 3 digits long to be fascinating
+  bumperSticker input needs 3 or more digits (4+ digits always exceed 9 combined digits)
   intersection number slower_than 100 split number faster_than 999 {
     pitstop red-light!
   }

@@ -18,6 +18,8 @@ with `!`, and single-line comments begin with `bumperSticker`.
 | Relational operators | `same_lane` (`==`), `diff_lane` (`!=`), `slower_than` (`<`), `faster_than` (`>`), `slower_match` (`<=`), `faster_match` (`>=`) |
 | Logical operators | `merge` (`&&`), `split` (`||`), `yield` (`!`) |
 | Conditionals | `intersection`, `detour intersection`, `detour` |
+| Loops | `cruise_while cond { ... }` |
+| Strings | `accelerate` (concatenation), `mileage(expr)` (length), `id seat [idx]` (char access) |
 | Functions & Return | `mechanic name(params) { ... }`, `pitstop expr!` |
 
 ---
@@ -106,11 +108,43 @@ Demonstrates `mechanic` function definitions, recursion, lexical scope isolation
 Expected output (computes `factorial(4)` and the edge case `factorial(0)`):
 
 ```text
-24
-1
+24 is factorial of 4
+1 is factorial of 0
 ```
 
 To test additional inputs (such as `1!`, `5!`, or `10!`), edit lines 12–16 of `03_factorial.calc` (for example, changing `factorial(4)` to `factorial(5)` -> `120` or `factorial(10)` -> `3628800`, or adding `radio factorial(1)!` -> `1`) and re-run `./calc 03_factorial.calc`.
+
+### Program 4: Maximum Occurring Character (`04_max_character.calc`)
+
+Demonstrates string length (`mileage`), indexed character access (`seat [...]`), nested `cruise_while` loops, and tie-breaking (ties go to the character that appears first).
+
+```bash
+./calc 04_max_character.calc
+```
+
+Expected output (with the default `train text transport "vehicle"!`):
+
+```text
+e occurs 2 times
+```
+
+To test other inputs (including edge cases such as an empty string `""` or ties like `"aabb"`), edit line 3 of `04_max_character.calc` and re-run `./calc 04_max_character.calc`.
+
+### Program 5: Fascinating Number (`05_fascinating_number.calc`)
+
+Demonstrates `mechanic` functions returning booleans, string concatenation (`accelerate`), `mileage`, `seat [...]`, and nested `cruise_while` loops.
+
+```bash
+./calc 05_fascinating_number.calc
+```
+
+Expected output (with the default `car number transport 192!`):
+
+```text
+192 is fascinating
+```
+
+To test other inputs (such as other fascinating numbers like `219` or `273`, or edge cases like a two-digit number `99`, `100`, or `1920`), edit line 41 of `05_fascinating_number.calc` and re-run `./calc 05_fascinating_number.calc`.
 
 ---
 
@@ -118,9 +152,9 @@ To test additional inputs (such as `1!`, `5!`, or `10!`), edit lines 12–16 of 
 
 All lexical, syntax, and runtime errors throw `CalcError`, which `main()` catches and prints cleanly to `stderr` with exit status `1` (never crashing with an unhandled exception):
 
-- **Syntax / lexical errors:** Unexpected characters (`Engine Failure`), missing `TurnOffEngine`, missing `!`, or unterminated string literals (`Out of Gas`).
+- **Syntax / lexical errors:** Unexpected characters (`Engine Failure`), missing `TurnOffEngine`, missing `!`, unterminated string literals, or oversized integer literals (`Out of Gas`).
 - **Scope & variable errors:** Referencing or assigning to an undeclared variable, or redeclaring a variable in the same scope (`Car Crash`).
-- **Type errors:** Assigning/declaring a mismatched type, passing a mismatched argument type to a function, or using a non-boolean expression in an `intersection` condition.
+- **Type & bounds errors:** Assigning/declaring a mismatched type, passing a mismatched argument type to a function, using a non-boolean expression in an `intersection` or `cruise_while` condition, or indexing out of bounds with `seat [...]`.
 - **Function & arithmetic errors:** Calling an undefined function, passing too few or too many arguments, exiting a function without a `pitstop`, executing `pitstop` at top level outside any function, or dividing/modulo by zero.
 
 ---
@@ -145,11 +179,17 @@ make all       # runs static, style, and memcheck
 ├── src/                # Implementation files (*.cpp) corresponding to include/*.h
 │   └── project/
 │       └── main.cpp    # CLI entry point (reads file, runs Lexer -> Parser -> Program)
-├── 01_hello_world.calc # Demo Program 1: Hello World
-├── 02_odd_or_even.calc # Demo Program 2: Odd or Even
-├── 03_factorial.calc   # Demo Program 3: Recursive Factorial
-├── example.calc        # Basic arithmetic sample program
-├── Makefile            # Build, run, docs, style, static, and memcheck targets
-├── Doxyfile            # Doxygen configuration (outputs to docs/code/)
-└── CPPLINT.cfg         # cpplint style rules
+├── 01_hello_world.calc        # Demo Program 1: Hello World
+├── 02_odd_or_even.calc        # Demo Program 2: Odd or Even
+├── 03_factorial.calc          # Demo Program 3: Recursive Factorial
+├── 04_max_character.calc      # Demo Program 4: Maximum Occurring Character
+├── 05_fascinating_number.calc # Demo Program 5: Fascinating Number
+├── example.calc               # Basic arithmetic sample program
+├── grammar.ebnf               # Final DriveScript EBNF grammar
+├── AI_USE.md                  # AI tool usage disclosure
+├── Makefile                   # Build, run, docs, style, static, and memcheck targets
+├── Doxyfile                   # Doxygen configuration (outputs to docs/code/)
+└── CPPLINT.cfg                # cpplint style rules
 ```
+
+---

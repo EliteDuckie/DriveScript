@@ -5,6 +5,7 @@
 #include "Lexer.h"
 
 #include <cctype>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -49,8 +50,9 @@ Token Lexer::readString() {
   ++pos;  // consume opening quote
   std::string value;
   while (pos < src.size() && src[pos] != '"' && src[pos] != '\n') {
-    // Handle backslash escape sequences (\n, \t, and literal escaped chars).
-    if (src[pos] == '\\' && pos + 1 < src.size()) {
+    // Handle backslash escape sequences (\n, \t, and literal escaped chars),
+    // without allowing a trailing backslash to swallow a newline.
+    if (src[pos] == '\\' && pos + 1 < src.size() && src[pos + 1] != '\n') {
       ++pos;
       if (src[pos] == 'n') {
         value.push_back('\n');
@@ -88,36 +90,44 @@ Token Lexer::readWord() {
     }
     return {TokenType::Comment, word};
   }
-  if (word == "car") return {TokenType::IntType, word};
-  if (word == "bus") return {TokenType::BoolType, word};
-  if (word == "train") return {TokenType::StringType, word};
-  if (word == "mileage") return {TokenType::Mileage, word};
-  if (word == "green-light") return {TokenType::TrueLiteral, word};
-  if (word == "red-light") return {TokenType::FalseLiteral, word};
-  if (word == "accelerate") return {TokenType::Plus, word};
-  if (word == "brake") return {TokenType::Minus, word};
-  if (word == "up-shift") return {TokenType::Multiply, word};
-  if (word == "down-shift") return {TokenType::Divide, word};
-  if (word == "neutral") return {TokenType::Modulo, word};
-  if (word == "same_lane") return {TokenType::EqualEqual, word};
-  if (word == "diff_lane") return {TokenType::NotEqual, word};
-  if (word == "slower_than") return {TokenType::Less, word};
-  if (word == "faster_than") return {TokenType::Greater, word};
-  if (word == "slower_match") return {TokenType::LessEqual, word};
-  if (word == "faster_match") return {TokenType::GreaterEqual, word};
-  if (word == "merge") return {TokenType::And, word};
-  if (word == "split") return {TokenType::Or, word};
-  if (word == "yield") return {TokenType::Not, word};
-  if (word == "intersection") return {TokenType::If, word};
-  if (word == "detour") return {TokenType::Else, word};
-  if (word == "mechanic") return {TokenType::Mechanic, word};
-  if (word == "pitstop") return {TokenType::Pitstop, word};
-  if (word == "transport") return {TokenType::Equals, word};
-  if (word == "radio") return {TokenType::Print, word};
-  if (word == "StartEngine") return {TokenType::Start, word};
-  if (word == "TurnOffEngine") return {TokenType::Stop, word};
-  if (word == "cruise_while") return {TokenType::While, word};
-  if (word == "seat") return {TokenType::Seat, word};
+
+  static const std::map<std::string, TokenType> kKeywords = {
+      {"car", TokenType::IntType},
+      {"bus", TokenType::BoolType},
+      {"train", TokenType::StringType},
+      {"mileage", TokenType::Mileage},
+      {"green-light", TokenType::TrueLiteral},
+      {"red-light", TokenType::FalseLiteral},
+      {"accelerate", TokenType::Plus},
+      {"brake", TokenType::Minus},
+      {"up-shift", TokenType::Multiply},
+      {"down-shift", TokenType::Divide},
+      {"neutral", TokenType::Modulo},
+      {"same_lane", TokenType::EqualEqual},
+      {"diff_lane", TokenType::NotEqual},
+      {"slower_than", TokenType::Less},
+      {"faster_than", TokenType::Greater},
+      {"slower_match", TokenType::LessEqual},
+      {"faster_match", TokenType::GreaterEqual},
+      {"merge", TokenType::And},
+      {"split", TokenType::Or},
+      {"yield", TokenType::Not},
+      {"intersection", TokenType::If},
+      {"detour", TokenType::Else},
+      {"mechanic", TokenType::Mechanic},
+      {"pitstop", TokenType::Pitstop},
+      {"transport", TokenType::Equals},
+      {"radio", TokenType::Print},
+      {"StartEngine", TokenType::Start},
+      {"TurnOffEngine", TokenType::Stop},
+      {"cruise_while", TokenType::While},
+      {"seat", TokenType::Seat},
+  };
+
+  auto it = kKeywords.find(word);
+  if (it != kKeywords.end()) {
+    return {it->second, word};
+  }
 
   return {TokenType::Identifier, word};
 }

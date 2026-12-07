@@ -1,6 +1,6 @@
 /**
  * @file CalcError.h
- * @brief Exception type for errors in the user's Calc program.
+ * @brief Exception type for errors in the user's DriveScript program.
  */
 #ifndef CALC_ERROR_H_INCLUDED
 #define CALC_ERROR_H_INCLUDED

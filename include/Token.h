@@ -37,8 +37,8 @@ enum class TokenType {
   Else,          ///< keyword "detour"
   While,         ///< keyword "cruise_while"
   Seat,          ///< keyword "seat"
-  LBracket,      ///< keyword "["
-  RBracket,      ///< keyword "]"
+  LBracket,      ///< "["
+  RBracket,      ///< "]"
   Mechanic,      ///< keyword "mechanic" (function definition)
   Pitstop,       ///< keyword "pitstop" (return)
   Equals,        ///< "transport" (assignment '=')

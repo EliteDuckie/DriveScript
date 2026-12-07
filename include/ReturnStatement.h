@@ -13,7 +13,7 @@
  * @brief Internal control-flow signal thrown to unwind out of a function call.
  *
  * Throwing ReturnSignal lets a @c pitstop statement exit cleanly through any
- * number of nested @c IfStatement scopes until caught by
+ * number of nested @c IfStatement or @c WhileStatement scopes until caught by
  * FunctionCall::interpret(). An uncaught signal at top level is converted into
  * a CalcError by Program::run().
  */

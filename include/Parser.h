@@ -102,6 +102,11 @@ class Parser {
 
 
 
+  /**
+   * @brief Parses a while loop statement (cruise_while).
+   * @return The WhileStatement AST node.
+   * @throws CalcError on a syntax error.
+   */
   StmtPtr parseWhileStatement();
 
   /**
@@ -161,7 +166,8 @@ class Parser {
   ExprPtr parseUnary();
 
   /**
-   * @brief Parses a literal, call, variable, mileage, or grouped expression.
+   * @brief Parses a literal, call, variable, mileage, seat access, or grouped
+   *        expression.
    * @return The factor's AST node.
    * @throws CalcError if no valid operand is found.
    */

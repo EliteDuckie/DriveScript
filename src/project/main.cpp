@@ -5,14 +5,14 @@
  * DriveScript is a driving-themed domain-specific language implemented as a
  * three-stage tree-walk interpreter (Lexer -> Parser -> Evaluator) using the
  * Interpreter design pattern. It supports typed values (car/int, bus/bool,
- * train/string), arithmetic, modulus, relational and logical operators,
- * block-scoped conditionals, and recursive functions.
+ * train/string), arithmetic, modulus, relational and logical operators, string
+ * operations, block-scoped conditionals, while loops, and recursive functions.
  *
  * @par Grammar (EBNF)
  * @verbatim
-   program      = "StartEngine", { statement | comment }, "TurnOffEngine" ;
+   program      = "StartEngine", { statement }, "TurnOffEngine" ;
    statement    = declaration | assignment | print | if_statement
-                | function_def | return_statement ;
+                | while_statement | function_def | return_statement ;
    declaration  = type, identifier, "transport", expression, "!" ;
    assignment   = identifier, "transport", expression, "!" ;
    print        = "radio", expression, "!" ;
@@ -20,7 +20,8 @@
    if_statement = "intersection", expression, block,
                   { "detour", "intersection", expression, block },
                   [ "detour", block ] ;
-   block        = "{", { statement | comment }, "}" ;
+   while_statement = "cruise_while", expression, block ;
+   block        = "{", { statement }, "}" ;
    function_def = "mechanic", identifier, "(", [ param_list ], ")", block ;
    param_list   = type, identifier, { ",", type, identifier } ;
    return_statement = "pitstop", expression, "!" ;
@@ -33,8 +34,10 @@
    additive     = term, { ( "accelerate" | "brake" ), term } ;
    term         = unary, { ( "up-shift" | "down-shift" | "neutral" ), unary } ;
    unary        = ( "brake" | "yield" ), unary | factor ;
-   factor       = number | string | boolean | function_call | identifier
-                | "(", expression, ")" ;
+   factor       = number | string | boolean | string_len | function_call
+                | string_char | identifier | "(", expression, ")" ;
+   string_len   = "mileage", "(", expression, ")" ;
+   string_char  = identifier, "seat", "[", expression, "]" ;
    function_call = identifier, "(", [ expression, { ",", expression } ], ")" ;
    boolean      = "green-light" | "red-light" ;
    comment      = "bumperSticker", { any character except newline } ;
@@ -43,6 +46,7 @@
  * Precedence (highest to lowest): unary (brake/yield) > up-shift/down-shift/
  * neutral > accelerate/brake > relational > equality > merge > split.
  */
+#include <exception>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -77,7 +81,7 @@ static std::string readFile(const std::string& path) {
  * @param argv Command-line arguments; argv[1] is the source file.
  * @return 0 on success, 1 on any error.
  */
-int main(int argc, char* argv[]) {
+int main(int argc, char** argv) {
   if (argc != 2) {
     std::cerr << "Usage: " << argv[0] << " <source-file>\n";
     return 1;
@@ -90,6 +94,9 @@ int main(int argc, char* argv[]) {
     program.run(globals);                                  // stage 3
   } catch (const CalcError& e) {
     std::cerr << "Error: " << e.what() << '\n';
+    return 1;
+  } catch (const std::exception& e) {
+    std::cerr << "Error: Internal error: " << e.what() << '\n';
     return 1;
   }
   return 0;

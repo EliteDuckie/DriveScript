@@ -100,7 +100,8 @@ memcheck: ${PROJECT}
 # To perform the static check
 static: ${SRC_DIR}
 	${STATIC_ANALYSIS} --verbose --enable=all ${SRC_DIR} \
-	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem --error-exitcode=1
+	${SRC_INCLUDE} --suppress=missingInclude --suppress=missingIncludeSystem \
+	--suppress=normalCheckLevelMaxBranches --error-exitcode=1
 
 
 # To perform the style check

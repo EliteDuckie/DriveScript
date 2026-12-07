@@ -4,7 +4,9 @@
  */
 #include "Parser.h"
 
+#include <cstdint>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -188,8 +190,8 @@ StmtPtr Parser::parseStatement() {
     return std::make_unique<Assignment>(name, std::move(value));
   }
   if (peek().type == TokenType::While) {
-  return parseWhileStatement();
-}
+    return parseWhileStatement();
+  }
   throw CalcError("Out of Gas: Syntax error: unexpected '" + peek().text +
                   "' at start of statement");
 }
@@ -293,7 +295,13 @@ ExprPtr Parser::parseFactor() {
   }
   if (t.type == TokenType::Number) {
     advance();
-    return std::make_unique<NumberLiteral>(std::stoll(t.text));
+    try {
+      int64_t val = std::stoll(t.text);
+      return std::make_unique<NumberLiteral>(val);
+    } catch (const std::out_of_range&) {
+      throw CalcError("Out of Gas: Syntax error: integer literal out of "
+                      "64-bit range: '" + t.text + "'");
+    }
   }
   if (t.type == TokenType::String) {
     advance();
@@ -318,8 +326,8 @@ ExprPtr Parser::parseFactor() {
       expect(TokenType::LBracket, "'['");
       ExprPtr index = parseExpression();
       expect(TokenType::RBracket, "']'");
-    return std::make_unique<StringCharacter>(name, std::move(index));
-  }
+      return std::make_unique<StringCharacter>(name, std::move(index));
+    }
     return std::make_unique<VariableReference>(name);
   }
   if (t.type == TokenType::LParen) {
