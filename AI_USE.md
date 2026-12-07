@@ -7,4 +7,4 @@ Ivana Bilicic:
     it to double check that all of the updates to the grammar were aligned with the proposal feedback.
 
 Ivan He:
-    Used AI to check that the project matches the outline, fix code issues, find edge cases, and update missing Doxygen comments.
+    Used AI to check that the project matches the outline, fix code issues, find edge cases, update missing Doxygen comments and fixed the Gitlab pipeline errors.
