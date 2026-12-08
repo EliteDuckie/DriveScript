@@ -1,6 +1,6 @@
 /**
  * @file BinaryOperation.h
- * @brief AST node for binary arithmetic, string, relational, and logical ops.
+ * @brief AST node for binary arithmetic, string, relational, and logical operations.
  */
 #ifndef BINARY_OPERATION_H_INCLUDED
 #define BINARY_OPERATION_H_INCLUDED
@@ -11,6 +11,7 @@
 
 /**
  * @brief A binary operation, e.g. @c a accelerate b or @c a same_lane b.
+ *        Grammar : @c expression and @c term
  */
 class BinaryOperation : public Expression {
  public:
@@ -26,7 +27,7 @@ class BinaryOperation : public Expression {
    * @brief Evaluates operands and applies the operator (with short-circuiting
    *        for logical AND/OR).
    * @param env The environment in which to evaluate the operands.
-   * @return The resulting Value.
+   * @return The result of the operation.
    * @throws CalcError on division/modulo by zero or type mismatch.
    */
   Value interpret(Environment& env) const override;

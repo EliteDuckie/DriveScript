@@ -10,37 +10,47 @@
  *
  * @par Grammar (EBNF)
  * @verbatim
-   program      = "StartEngine", { statement }, "TurnOffEngine" ;
-   statement    = declaration | assignment | print | if_statement
-                | while_statement | function_def | return_statement ;
-   declaration  = type, identifier, "transport", expression, "!" ;
-   assignment   = identifier, "transport", expression, "!" ;
-   print        = "radio", expression, "!" ;
-   type         = "car" | "bus" | "train" ;
-   if_statement = "intersection", expression, block,
-                  { "detour", "intersection", expression, block },
-                  [ "detour", block ] ;
-   while_statement = "cruise_while", expression, block ;
-   block        = "{", { statement }, "}" ;
-   function_def = "mechanic", identifier, "(", [ param_list ], ")", block ;
-   param_list   = type, identifier, { ",", type, identifier } ;
-   return_statement = "pitstop", expression, "!" ;
-   expression   = logic_or ;
-   logic_or     = logic_and, { "split", logic_and } ;
-   logic_and    = equality, { "merge", equality } ;
-   equality     = relational, { ( "same_lane" | "diff_lane" ), relational } ;
-   relational   = additive, { ( "slower_than" | "faster_than"
-                  | "slower_match" | "faster_match" ), additive } ;
-   additive     = term, { ( "accelerate" | "brake" ), term } ;
-   term         = unary, { ( "up-shift" | "down-shift" | "neutral" ), unary } ;
-   unary        = ( "brake" | "yield" ), unary | factor ;
-   factor       = number | string | boolean | string_len | function_call
-                | string_char | identifier | "(", expression, ")" ;
-   string_len   = "mileage", "(", expression, ")" ;
-   string_char  = identifier, "seat", "[", expression, "]" ;
-   function_call = identifier, "(", [ expression, { ",", expression } ], ")" ;
-   boolean      = "green-light" | "red-light" ;
-   comment      = "bumperSticker", { any character except newline } ;
+   program = “StartEngine”, { statement | comment }, “TurnOffEngine” ;
+   statement = declaration | assignment | print | if_statement | while_statement
+               | for_statement | function_def | return_statement ;
+   declaration = type, identifier, “transport”, expression, “!” ; 
+   assignment = identifier, “transport”, expression, “!” ;
+   print = “radio”, expression, “!” ;
+   type = “bus” | “car” | “train” ;
+   boolean = “green-light” | “red-light” ;
+   string = ‘“‘, { string_character }, ‘“‘ ;
+   number = digit, { digit } ;
+   identifier = letter, { letter | digit | “_”} ;
+   expression = logical_expression ;
+   logical_expression = relational_expression, { logical_operator,
+                        relational_expression } ;
+   logical_operator = “split” | “merge” ;
+   relational_expression = arithmetic_expression, [ relational_operator,
+                           arithmetic_expression ] ;
+   relational_operator = "same_lane" | "diff_lane" | "slower_than" |
+                          "faster_than" | "slower_match" | "faster_match" ; 
+   arithmetic_expression = term, { (“accelerate” | “brake”), term };
+   term = factor, { (“up-shift” | “down-shift” | “neutral”), factor } ;
+   factor = number | boolean | string | identifier | “(“, expression, “)” |
+            “brake”, factor | “yield”, factor | function_call | string_len |
+            string_char ;
+   if_statement = “intersection”, expression, block, { else_if_statement },
+                  [ “detour”, block ];
+   else_if_statement = “detour”, “intersection”, expression, block ;
+   block = “{“ , { statement  | comment }, “}” ;
+   while_statement = “cruise_while”, expression, block ;
+   for_statement = “lap”, expression, “times”, block ;
+   function_def = "mechanic", identifier, “(“, [parameter_list], “)”, block ; 
+   parameter_list = type, identifier, { ",", type, identifier } ; 
+   function_call = identifier, “(“, [argument_list], “)” ; 
+   argument_list = expression, { ",", expression } ; 
+   return_statement = "pitstop", expression, "!" ; 
+   string_len = "mileage", “(“, expression, “)” ;
+   string_char = identifier, "seat", "[", expression, "]" ; 
+   comment = “bumper sticker”, { any_character_except_newline } ;
+   digit = “0” | “1” | … | “9” ;
+   letter = “A” | “B” | … | “Z” | “a” | “b” | … | “z” ;
+   string_character = any_character_except_quote_or_newline ;
    @endverbatim
  *
  * Precedence (highest to lowest): unary (brake/yield) > up-shift/down-shift/

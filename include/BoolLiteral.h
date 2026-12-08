@@ -20,7 +20,7 @@ class BoolLiteral : public Expression {
   /**
    * @brief Returns the literal's boolean value.
    * @param env Unused.
-   * @return The boolean Value given to the constructor.
+   * @return The boolean value given to the constructor.
    */
   Value interpret(Environment& env) const override;
 
