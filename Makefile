@@ -12,10 +12,10 @@
 ################################################################################
 
 # Executable names
-PROJECT = calc
+PROJECT = drive
 
 # Sample program run by the run and memcheck targets
-EXAMPLE = example.calc
+EXAMPLE = example.drive
 
 # Compilation command and flags
 CXX=g++

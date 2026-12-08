@@ -10,8 +10,8 @@
 
 # Executable files as they appear in different OSes 
 *.exe
-calc
-./calc
+drive
+./drive
 
 # Temporary files
 *~

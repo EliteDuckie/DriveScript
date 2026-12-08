@@ -8,3 +8,6 @@ Ivana Bilicic:
 
 Ivan He:
     Used AI to check that the project matches the outline, fix code issues, find edge cases, update missing Doxygen comments and fixed the Gitlab pipeline errors.
+
+Heidi Andres:
+    Used AI to debug a function in the parser.

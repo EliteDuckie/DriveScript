@@ -25,7 +25,7 @@ staticAnalysis:
 buildProject:
    stage: build
    script:
-      - make calc
+      - make drive
 
 memoryCheck:
    stage: build

@@ -1,7 +1,0 @@
-StartEngine
-
-bumperSticker Program 1: Hello World
-train greeting transport "Hello World"!
-radio greeting!
-
-TurnOffEngine
