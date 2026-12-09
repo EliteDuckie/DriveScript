@@ -63,7 +63,7 @@
 #include <string>
 #include <vector>
 
-#include "CalcError.h"
+#include "DriveError.h"
 #include "Environment.h"
 #include "Lexer.h"
 #include "Parser.h"
@@ -73,12 +73,12 @@
  * @brief Reads an entire file into a string.
  * @param path File to read.
  * @return The file's contents.
- * @throws CalcError if the file cannot be opened.
+ * @throws DriveError if the file cannot be opened.
  */
 static std::string readFile(const std::string& path) {
   std::ifstream in(path);
   if (!in) {
-    throw CalcError("Cannot open file '" + path + "'");
+    throw DriveError("Cannot open file '" + path + "'");
   }
   std::stringstream buffer;
   buffer << in.rdbuf();
@@ -102,7 +102,7 @@ int main(int argc, char** argv) {
     Program program = Parser(tokens).parseProgram();       // stage 2
     Environment globals;
     program.run(globals);                                  // stage 3
-  } catch (const CalcError& e) {
+  } catch (const DriveError& e) {
     std::cerr << "Error: " << e.what() << '\n';
     return 1;
   } catch (const std::exception& e) {

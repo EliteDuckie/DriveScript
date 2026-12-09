@@ -6,7 +6,7 @@
 
 #include <string>
 
-#include "CalcError.h"
+#include "DriveError.h"
 #include "Token.h"
 #include "Value.h"
 
@@ -15,7 +15,7 @@ Environment::Environment(Environment* enclosing) : parent(enclosing) {}
 void Environment::define(const std::string& name, const Value& value,
                          TokenType type) {
   if (vars.count(name) > 0) {
-    throw CalcError("Car Crash: Variable '" + name + "' is already declared");
+    throw DriveError("Car Crash: Variable '" + name + "' is already declared");
   }
 
   bool typeMatches =
@@ -24,7 +24,7 @@ void Environment::define(const std::string& name, const Value& value,
       (type == TokenType::StringType && value.getType() == ValueType::String);
 
   if (!typeMatches) {
-    throw CalcError("Car Crash: Type mismatch in declaration of '" +
+    throw DriveError("Car Crash: Type mismatch in declaration of '" +
                     name + "'");
   }
 
@@ -35,7 +35,7 @@ void Environment::assign(const std::string& name, const Value& value) {
   auto it = vars.find(name);
   if (it != vars.end()) {
     if (it->second.getType() != value.getType()) {
-      throw CalcError("Car Crash: Type mismatch in assignment to '" +
+      throw DriveError("Car Crash: Type mismatch in assignment to '" +
                       name + "'");
     }
     it->second = value;
@@ -46,7 +46,7 @@ void Environment::assign(const std::string& name, const Value& value) {
     parent->assign(name, value);
     return;
   }
-  throw CalcError("Car Crash: Assignment to undeclared variable '" +
+  throw DriveError("Car Crash: Assignment to undeclared variable '" +
                   name + "'");
 }
 
@@ -59,13 +59,13 @@ Value Environment::lookup(const std::string& name) const {
   if (parent != nullptr) {
     return parent->lookup(name);
   }
-  throw CalcError("Car Crash: Undeclared variable '" + name + "'");
+  throw DriveError("Car Crash: Undeclared variable '" + name + "'");
 }
 
 void Environment::defineFunction(const std::string& name,
                                  const FunctionDef* fn) {
   if (functions.count(name) > 0) {
-    throw CalcError("Car Crash: Function '" + name + "' is already defined");
+    throw DriveError("Car Crash: Function '" + name + "' is already defined");
   }
   functions[name] = fn;
 }
@@ -79,7 +79,7 @@ const FunctionDef* Environment::getFunction(const std::string& name) const {
   if (parent != nullptr) {
     return parent->getFunction(name);
   }
-  throw CalcError("Car Crash: Undefined function '" + name + "'");
+  throw DriveError("Car Crash: Undefined function '" + name + "'");
 }
 
 Environment* Environment::getFunctionScope(const std::string& name) {
@@ -90,5 +90,5 @@ Environment* Environment::getFunctionScope(const std::string& name) {
   if (parent != nullptr) {
     return parent->getFunctionScope(name);
   }
-  throw CalcError("Car Crash: Undefined function '" + name + "'");
+  throw DriveError("Car Crash: Undefined function '" + name + "'");
 }

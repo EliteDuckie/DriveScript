@@ -29,7 +29,7 @@ class StringCharacter : public Expression {
    * @param env The environment in which to look up the variable and evaluate
    *            the index.
    * @return A single-character string Value.
-   * @throws CalcError if the variable is undeclared, is not a string, the
+   * @throws DriveError if the variable is undeclared, is not a string, the
    *         index is not an integer, or the index is out of bounds.
    */
   Value interpret(Environment& env) const override;

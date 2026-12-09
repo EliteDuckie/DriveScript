@@ -22,7 +22,7 @@ class Statement {
   /**
    * @brief Performs this statement.
    * @param env The environment in which to read and write variables.
-   * @throws CalcError on runtime execution errors (e.g. redeclaration,
+   * @throws DriveError on runtime execution errors (e.g. redeclaration,
    *         undeclared variable, type mismatch, or non-boolean condition).
    */
   virtual void execute(Environment& env) const = 0;

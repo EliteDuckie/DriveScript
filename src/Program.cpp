@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-#include "CalcError.h"
+#include "DriveError.h"
 #include "ReturnStatement.h"
 
 Program::Program(std::vector<StmtPtr> s) : statements(std::move(s)) {}
@@ -18,6 +18,6 @@ void Program::run(Environment& env) const {
       stmt->execute(env);
     }
   } catch (const ReturnSignal&) {
-    throw CalcError("Car Crash: pitstop used outside of a function");
+    throw DriveError("Car Crash: pitstop used outside of a function");
   }
 }

@@ -39,7 +39,7 @@ class Environment {
    * @param name  Variable name.
    * @param value Initial value.
    * @param type  Declared variable type token (car, bus, or train).
-   * @throws CalcError if the name is already declared in the current scope
+   * @throws DriveError if the name is already declared in the current scope
    *         or if the value's type does not match @p type.
    */
   void define(const std::string& name, const Value& value, TokenType type);
@@ -49,7 +49,7 @@ class Environment {
    *        searching enclosing scopes if needed.
    * @param name  Variable name.
    * @param value New value.
-   * @throws CalcError if undeclared in any enclosing scope or if the new
+   * @throws DriveError if undeclared in any enclosing scope or if the new
    *         value's type does not match.
    */
   void assign(const std::string& name, const Value& value);
@@ -58,7 +58,7 @@ class Environment {
    * @brief Looks up a variable, walking up the parent scope chain if needed.
    * @param name Variable name.
    * @return The variable's current typed Value.
-   * @throws CalcError if the variable is not declared in any enclosing scope.
+   * @throws DriveError if the variable is not declared in any enclosing scope.
    */
   Value lookup(const std::string& name) const;
 
@@ -66,7 +66,7 @@ class Environment {
    * @brief Registers a function definition in the current scope.
    * @param name Function name.
    * @param fn   Non-owning pointer to the FunctionDef AST node.
-   * @throws CalcError if a function with this name is already defined in the
+   * @throws DriveError if a function with this name is already defined in the
    *         current scope.
    */
   void defineFunction(const std::string& name, const FunctionDef* fn);
@@ -75,7 +75,7 @@ class Environment {
    * @brief Looks up a function by name, walking up the parent scope chain.
    * @param name Function name.
    * @return Non-owning pointer to the FunctionDef AST node.
-   * @throws CalcError if no matching function is defined in any enclosing
+   * @throws DriveError if no matching function is defined in any enclosing
    *         scope.
    */
   const FunctionDef* getFunction(const std::string& name) const;
@@ -88,7 +88,7 @@ class Environment {
    *
    * @param name Function name.
    * @return Pointer to the Environment where the function was defined.
-   * @throws CalcError if no matching function is defined in any enclosing
+   * @throws DriveError if no matching function is defined in any enclosing
    *         scope.
    */
   Environment* getFunctionScope(const std::string& name);

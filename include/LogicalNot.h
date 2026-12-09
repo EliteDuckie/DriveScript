@@ -21,7 +21,7 @@ class LogicalNot : public Expression {
    * @brief Evaluates the operand and inverts its truth value.
    * @param env The environment in which to evaluate the operand.
    * @return The inverted boolean Value.
-   * @throws CalcError if the operand is not a boolean.
+   * @throws DriveError if the operand is not a boolean.
    */
   Value interpret(Environment& env) const override;
 

@@ -30,7 +30,7 @@ class IfStatement : public Statement {
    * @brief Evaluates conditions in order and executes the first matching body
    *        inside a child Environment scope.
    * @param env The enclosing environment.
-   * @throws CalcError if a condition does not evaluate to a boolean.
+   * @throws DriveError if a condition does not evaluate to a boolean.
    */
   void execute(Environment& env) const override;
 

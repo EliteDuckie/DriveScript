@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-#include "CalcError.h"
+#include "DriveError.h"
 #include "Environment.h"
 #include "FunctionDef.h"
 #include "ReturnStatement.h"
@@ -25,7 +25,7 @@ Value FunctionCall::interpret(Environment& env) const {
   const auto& params = fn->getParams();
 
   if (args.size() != params.size()) {
-    throw CalcError("Car Crash: Function '" + fn->getName() + "' expects " +
+    throw DriveError("Car Crash: Function '" + fn->getName() + "' expects " +
                     std::to_string(params.size()) + " argument(s), got " +
                     std::to_string(args.size()));
   }
@@ -53,6 +53,6 @@ Value FunctionCall::interpret(Environment& env) const {
     return signal.value;
   }
 
-  throw CalcError("Car Crash: Function '" + fn->getName() +
+  throw DriveError("Car Crash: Function '" + fn->getName() +
                   "' exited without a pitstop return");
 }

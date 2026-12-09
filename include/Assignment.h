@@ -26,7 +26,7 @@ class Assignment : public Statement {
   /**
    * @brief Evaluates the new value and stores it in the variable.
    * @param env The environment in which to find the variable.
-   * @throws CalcError if the variable is not declared or if the new value's
+   * @throws DriveError if the variable is not declared or if the new value's
    *         type does not match the variable's declared type.
    */
   void execute(Environment& env) const override;

@@ -1,9 +1,9 @@
 /**
- * @file CalcError.h
+ * @file DriveError.h
  * @brief Exception type for errors in the user's DriveScript program.
  */
-#ifndef CALC_ERROR_H_INCLUDED
-#define CALC_ERROR_H_INCLUDED
+#ifndef DRIVE_ERROR_H_INCLUDED
+#define DRIVE_ERROR_H_INCLUDED
 
 #include <stdexcept>
 #include <string>
@@ -15,13 +15,13 @@
  * main() catches it and prints the message, so the interpreter never crashes
  * with an unhandled C++ exception.
  */
-class CalcError : public std::runtime_error {
+class DriveError : public std::runtime_error {
  public:
   /**
    * @brief Creates an error.
    * @param message Description shown to the user.
    */
-  explicit CalcError(const std::string& message);
+  explicit DriveError(const std::string& message);
 };
 
-#endif  // CALC_ERROR_H_INCLUDED
+#endif  // DRIVE_ERROR_H_INCLUDED

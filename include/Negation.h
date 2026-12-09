@@ -21,7 +21,7 @@ class Negation : public Expression {
    * @brief Evaluates the operand and negates it.
    * @param env The environment in which to evaluate the operand.
    * @return The negated integer Value.
-   * @throws CalcError if the operand is not an integer.
+   * @throws DriveError if the operand is not an integer.
    */
   Value interpret(Environment& env) const override;
 

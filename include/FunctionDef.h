@@ -38,7 +38,7 @@ class FunctionDef : public Statement {
   /**
    * @brief Registers this function in the given environment.
    * @param env The environment in which the function is defined.
-   * @throws CalcError if a function with the same name is already defined
+   * @throws DriveError if a function with the same name is already defined
    *         in the current scope.
    */
   void execute(Environment& env) const override;

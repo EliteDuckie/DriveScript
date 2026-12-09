@@ -14,7 +14,7 @@
 #include "Assignment.h"
 #include "BinaryOperation.h"
 #include "BoolLiteral.h"
-#include "CalcError.h"
+#include "DriveError.h"
 #include "Declaration.h"
 #include "FunctionCall.h"
 #include "FunctionDef.h"
@@ -39,7 +39,7 @@ Program Parser::parseProgram() {
 
   while (peek().type != TokenType::Stop) {
     if (peek().type == TokenType::EndOfFile) {
-      throw CalcError("Out of Gas: Syntax error: expected TurnOffEngine");
+      throw DriveError("Out of Gas: Syntax error: expected TurnOffEngine");
     }
     statements.push_back(parseStatement());
   }
@@ -60,7 +60,7 @@ const Token& Parser::advance() {
 
 const Token& Parser::expect(TokenType type, const std::string& what) {
   if (peek().type != type) {
-    throw CalcError("Out of Gas: Syntax error: expected " + what +
+    throw DriveError("Out of Gas: Syntax error: expected " + what +
                     " but found '" + peek().text + "'");
   }
   return advance();
@@ -77,7 +77,7 @@ std::vector<StmtPtr> Parser::parseBlock() {
   while (peek().type != TokenType::RBrace) {
     if (peek().type == TokenType::EndOfFile ||
         peek().type == TokenType::Stop) {
-      throw CalcError("Out of Gas: Syntax error: expected '}' to close block");
+      throw DriveError("Out of Gas: Syntax error: expected '}' to close block");
     }
     stmts.push_back(parseStatement());
   }
@@ -129,7 +129,7 @@ StmtPtr Parser::parseFunctionDef() {
     // Parse one typed parameter ("type identifier") cleanly for reuse below.
     auto parseParam = [this]() {
       if (!isTypeToken(peek().type)) {
-        throw CalcError("Out of Gas: Syntax error: expected a parameter type "
+        throw DriveError("Out of Gas: Syntax error: expected a parameter type "
                         "but found '" + peek().text + "'");
       }
       TokenType paramType = advance().type;
@@ -192,7 +192,7 @@ StmtPtr Parser::parseStatement() {
   if (peek().type == TokenType::While) {
     return parseWhileStatement();
   }
-  throw CalcError("Out of Gas: Syntax error: unexpected '" + peek().text +
+  throw DriveError("Out of Gas: Syntax error: unexpected '" + peek().text +
                   "' at start of statement");
 }
 
@@ -299,7 +299,7 @@ ExprPtr Parser::parseFactor() {
       int64_t val = std::stoll(t.text);
       return std::make_unique<NumberLiteral>(val);
     } catch (const std::out_of_range&) {
-      throw CalcError("Out of Gas: Syntax error: integer literal out of "
+      throw DriveError("Out of Gas: Syntax error: integer literal out of "
                       "64-bit range: '" + t.text + "'");
     }
   }
@@ -336,7 +336,7 @@ ExprPtr Parser::parseFactor() {
     expect(TokenType::RParen, "')'");
     return inner;
   }
-  throw CalcError("Out of Gas: Syntax error: expected a literal, variable or "
+  throw DriveError("Out of Gas: Syntax error: expected a literal, variable or "
                   "'(' but found '" + t.text + "'");
 }
 

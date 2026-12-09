@@ -25,7 +25,7 @@ class StringLength : public Expression {
    *        (integer) Value.
    * @param env The environment in which to evaluate the operand.
    * @return The length of the string as an integer Value.
-   * @throws CalcError if the operand does not evaluate to a string.
+   * @throws DriveError if the operand does not evaluate to a string.
    */
   Value interpret(Environment& env) const override;
 

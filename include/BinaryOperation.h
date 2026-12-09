@@ -28,7 +28,7 @@ class BinaryOperation : public Expression {
    *        for logical AND/OR).
    * @param env The environment in which to evaluate the operands.
    * @return The result of the operation.
-   * @throws CalcError on division/modulo by zero or type mismatch.
+   * @throws DriveError on division/modulo by zero or type mismatch.
    */
   Value interpret(Environment& env) const override;
 

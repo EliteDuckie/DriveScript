@@ -28,7 +28,7 @@ class Declaration : public Statement {
   /**
    * @brief Evaluates the initial value and binds it in the environment.
    * @param env The environment in which to create the variable.
-   * @throws CalcError if the variable is already declared in the current scope
+   * @throws DriveError if the variable is already declared in the current scope
    *         or if the evaluated value does not match the declared type.
    */
   void execute(Environment& env) const override;

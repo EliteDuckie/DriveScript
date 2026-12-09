@@ -30,7 +30,7 @@ class WhileStatement : public Statement {
   /**
    * @brief Executes the loop body while the condition evaluates to true.
    * @param env The enclosing environment.
-   * @throws CalcError if the condition does not evaluate to a boolean or if
+   * @throws DriveError if the condition does not evaluate to a boolean or if
    *         any statement in the body fails at runtime.
    */
   void execute(Environment& env) const override;

@@ -8,7 +8,7 @@
 #include <string>
 #include <utility>
 
-#include "CalcError.h"
+#include "DriveError.h"
 #include "Token.h"
 #include "Value.h"
 
@@ -52,7 +52,7 @@ Value BinaryOperation::interpret(Environment& env) const {
     case TokenType::Divide: {
       int64_t divisor = b.asInt();
       if (divisor == 0) {
-        throw CalcError("Car Crash: Division by zero");
+        throw DriveError("Car Crash: Division by zero");
       }
       return Value(a.asInt() / divisor);
     }
@@ -60,7 +60,7 @@ Value BinaryOperation::interpret(Environment& env) const {
     case TokenType::Modulo: {
       int64_t divisor = b.asInt();
       if (divisor == 0) {
-        throw CalcError("Car Crash: Modulo by zero");
+        throw DriveError("Car Crash: Modulo by zero");
       }
       return Value(a.asInt() % divisor);
     }
@@ -70,7 +70,7 @@ Value BinaryOperation::interpret(Environment& env) const {
       // Equality requires matching runtime types, then dispatches by active
       // ValueType to compare the underlying int, bool, or string values.
       if (a.getType() != b.getType()) {
-        throw CalcError("Car Crash: Cannot compare values of different types");
+        throw DriveError("Car Crash: Cannot compare values of different types");
       }
       bool eq = false;
       if (a.getType() == ValueType::Int) {
@@ -93,6 +93,6 @@ Value BinaryOperation::interpret(Environment& env) const {
       return Value(a.asInt() >= b.asInt());
 
     default:
-      throw CalcError(std::string("Car Crash: Unknown operator"));
+      throw DriveError(std::string("Car Crash: Unknown operator"));
   }
 }

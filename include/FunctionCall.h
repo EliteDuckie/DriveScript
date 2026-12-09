@@ -33,7 +33,7 @@ class FunctionCall : public Expression {
    * @brief Invokes the function and returns its typed result.
    * @param env The caller's environment.
    * @return The Value returned by the function's @c pitstop statement.
-   * @throws CalcError if the function is undefined, argument count or types
+   * @throws DriveError if the function is undefined, argument count or types
    *         mismatch parameters, or the function exits without hitting
    *         @c pitstop.
    */

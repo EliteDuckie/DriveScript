@@ -6,7 +6,7 @@
 
 #include <string>
 
-#include "CalcError.h"
+#include "DriveError.h"
 
 Value::Value(int64_t v)
     : type(ValueType::Int), intVal(v), boolVal(false), strVal() {}
@@ -23,21 +23,21 @@ ValueType Value::getType() const {
 
 int64_t Value::asInt() const {
   if (type != ValueType::Int) {
-    throw CalcError("Car Crash: Type error: expected a 'car' (integer)");
+    throw DriveError("Car Crash: Type error: expected a 'car' (integer)");
   }
   return intVal;
 }
 
 bool Value::asBool() const {
   if (type != ValueType::Bool) {
-    throw CalcError("Car Crash: Type error: expected a 'bus' (boolean)");
+    throw DriveError("Car Crash: Type error: expected a 'bus' (boolean)");
   }
   return boolVal;
 }
 
 const std::string& Value::asString() const {
   if (type != ValueType::String) {
-    throw CalcError("Car Crash: Type error: expected a 'train' (string)");
+    throw DriveError("Car Crash: Type error: expected a 'train' (string)");
   }
   return strVal;
 }

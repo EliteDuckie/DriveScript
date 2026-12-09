@@ -25,7 +25,7 @@ class Lexer {
    * Whitespace is skipped, and @c bumperSticker starts a comment that runs to
    * the end of the line.
    * @return The tokens, ending with an EndOfFile token.
-   * @throws CalcError if an unrecognized character or unterminated string is
+   * @throws DriveError if an unrecognized character or unterminated string is
    *         found.
    */
   std::vector<Token> tokenize();
@@ -43,7 +43,7 @@ class Lexer {
   /**
    * @brief Reads a double-quoted string literal.
    * @return A String token containing the unquoted text.
-   * @throws CalcError if the string is not closed before newline or EOF.
+   * @throws DriveError if the string is not closed before newline or EOF.
    */
   Token readString();
 
@@ -56,7 +56,7 @@ class Lexer {
   /**
    * @brief Reads a single-character punctuation mark.
    * @return The matching token.
-   * @throws CalcError if the character is not part of the language.
+   * @throws DriveError if the character is not part of the language.
    */
   Token readSymbol();
 };

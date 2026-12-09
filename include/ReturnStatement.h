@@ -15,7 +15,7 @@
  * Throwing ReturnSignal lets a @c pitstop statement exit cleanly through any
  * number of nested @c IfStatement or @c WhileStatement scopes until caught by
  * FunctionCall::interpret(). An uncaught signal at top level is converted into
- * a CalcError by Program::run().
+ * a DriveError by Program::run().
  */
 struct ReturnSignal {
   Value value;  ///< evaluated typed return value

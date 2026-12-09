@@ -150,7 +150,7 @@ To test other inputs (such as other fascinating numbers like `219` or `273`, or 
 
 ## 6. Testing Error Handling
 
-All lexical, syntax, and runtime errors throw `CalcError`, which `main()` catches and prints cleanly to `stderr` with exit status `1` (never crashing with an unhandled exception):
+All lexical, syntax, and runtime errors throw `DriveError`, which `main()` catches and prints cleanly to `stderr` with exit status `1` (never crashing with an unhandled exception):
 
 - **Syntax / lexical errors:** Unexpected characters (`Engine Failure`), missing `TurnOffEngine`, missing `!`, unterminated string literals, or oversized integer literals (`Out of Gas`).
 - **Scope & variable errors:** Referencing or assigning to an undeclared variable, or redeclaring a variable in the same scope (`Car Crash`).

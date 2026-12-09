@@ -23,7 +23,7 @@ class VariableReference : public Expression {
    * @brief Looks the variable up in the environment.
    * @param env The environment in which to look up the variable.
    * @return The variable's current Value.
-   * @throws CalcError if the variable is not declared.
+   * @throws DriveError if the variable is not declared.
    */
   Value interpret(Environment& env) const override;
 

@@ -24,7 +24,7 @@ class Program {
   /**
    * @brief Runs every statement in order.
    * @param env The program's environment.
-   * @throws CalcError if a top-level @c pitstop is executed outside a function
+   * @throws DriveError if a top-level @c pitstop is executed outside a function
    *         or if any statement fails at runtime.
    */
   void run(Environment& env) const;

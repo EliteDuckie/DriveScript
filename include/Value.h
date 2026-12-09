@@ -50,21 +50,21 @@ class Value {
   /**
    * @brief Extracts the stored integer.
    * @return The 64-bit integer value.
-   * @throws CalcError if this value is not an Int.
+   * @throws DriveError if this value is not an Int.
    */
   int64_t asInt() const;
 
   /**
    * @brief Extracts the stored boolean.
    * @return The boolean value.
-   * @throws CalcError if this value is not a Bool.
+   * @throws DriveError if this value is not a Bool.
    */
   bool asBool() const;
 
   /**
    * @brief Extracts the stored string.
    * @return Reference to the string value.
-   * @throws CalcError if this value is not a String.
+   * @throws DriveError if this value is not a String.
    */
   const std::string& asString() const;
 

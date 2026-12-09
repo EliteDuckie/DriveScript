@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-#include "CalcError.h"
+#include "DriveError.h"
 
 Lexer::Lexer(const std::string& source) : src(source) {}
 
@@ -67,7 +67,7 @@ Token Lexer::readString() {
     }
   }
   if (pos >= src.size() || src[pos] != '"') {
-    throw CalcError("Out of Gas: Syntax error: unterminated string literal");
+    throw DriveError("Out of Gas: Syntax error: unterminated string literal");
   }
   ++pos;  // consume closing quote
   return {TokenType::String, value};
@@ -144,7 +144,7 @@ Token Lexer::readSymbol() {
     case ',': return {TokenType::Comma, ","};
     case '!': return {TokenType::Exclamation, "!"};
     default:
-      throw CalcError(std::string(
+      throw DriveError(std::string(
           "Engine Failure: unexpected character '") + c + "'");
   }
 }
