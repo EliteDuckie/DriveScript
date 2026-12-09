@@ -60,19 +60,19 @@ Pass any DriveScript source file as the single CLI argument:
 You can also run the bundled arithmetic sample via:
 
 ```bash
-make run            # runs ./calc example.calc
+make run            # runs ./calc example.drive
 ```
 
 ---
 
 ## 5. Running the Demonstration Programs
 
-### Program 1: Hello World (`01_hello_world.calc`)
+### Program 1: Hello World (`01_hello_world.drive`)
 
 Demonstrates string literals (`train`), variable binding (`transport`), and output (`radio`).
 
 ```bash
-./calc 01_hello_world.calc
+./calc 01_hello_world.drive
 ```
 
 Expected output:
@@ -81,12 +81,12 @@ Expected output:
 Hello World
 ```
 
-### Program 2: Odd or Even (`02_odd_or_even.calc`)
+### Program 2: Odd or Even (`02_odd_or_even.drive`)
 
 Demonstrates modulus (`neutral`), equality comparison (`same_lane`), string concatenation (`accelerate`), and `intersection` / `detour` branching.
 
 ```bash
-./calc 02_odd_or_even.calc
+./calc 02_odd_or_even.drive
 ```
 
 Expected output (with the default `car num transport 7!`):
@@ -95,14 +95,14 @@ Expected output (with the default `car num transport 7!`):
 7 is Odd
 ```
 
-To test other cases (even, `0`, or negative numbers), edit line 4 of `02_odd_or_even.calc` (e.g., `car num transport 8!`, `car num transport 0!`, or `car num transport brake 4!`) and re-run `./calc 02_odd_or_even.calc`.
+To test other cases (even, `0`, or negative numbers), edit line 4 of `02_odd_or_even.drive` (e.g., `car num transport 8!`, `car num transport 0!`, or `car num transport brake 4!`) and re-run `./calc 02_odd_or_even.drive`.
 
-### Program 3: Recursive Factorial (`03_factorial.calc`)
+### Program 3: Recursive Factorial (`03_factorial.drive`)
 
 Demonstrates `mechanic` function definitions, recursion, lexical scope isolation, `intersection` with `slower_match`, and `pitstop` return unwinding.
 
 ```bash
-./calc 03_factorial.calc
+./calc 03_factorial.drive
 ```
 
 Expected output (computes `factorial(4)` and the edge case `factorial(0)`):
@@ -112,14 +112,14 @@ Expected output (computes `factorial(4)` and the edge case `factorial(0)`):
 1 is factorial of 0
 ```
 
-To test additional inputs (such as `1!`, `5!`, or `10!`), edit lines 12–16 of `03_factorial.calc` (for example, changing `factorial(4)` to `factorial(5)` -> `120` or `factorial(10)` -> `3628800`, or adding `radio factorial(1)!` -> `1`) and re-run `./calc 03_factorial.calc`.
+To test additional inputs (such as `1!`, `5!`, or `10!`), edit lines 12–16 of `03_factorial.drive` (for example, changing `factorial(4)` to `factorial(5)` -> `120` or `factorial(10)` -> `3628800`, or adding `radio factorial(1)!` -> `1`) and re-run `./calc 03_factorial.drive`.
 
-### Program 4: Maximum Occurring Character (`04_max_character.calc`)
+### Program 4: Maximum Occurring Character (`04_max_character.drive`)
 
 Demonstrates string length (`mileage`), indexed character access (`seat [...]`), nested `cruise_while` loops, and tie-breaking (ties go to the character that appears first).
 
 ```bash
-./calc 04_max_character.calc
+./calc 04_max_character.drive
 ```
 
 Expected output (with the default `train text transport "vehicle"!`):
@@ -128,14 +128,14 @@ Expected output (with the default `train text transport "vehicle"!`):
 e occurs 2 times
 ```
 
-To test other inputs (including edge cases such as an empty string `""` or ties like `"aabb"`), edit line 3 of `04_max_character.calc` and re-run `./calc 04_max_character.calc`.
+To test other inputs (including edge cases such as an empty string `""` or ties like `"aabb"`), edit line 3 of `04_max_character.drive` and re-run `./calc 04_max_character.drive`.
 
-### Program 5: Fascinating Number (`05_fascinating_number.calc`)
+### Program 5: Fascinating Number (`05_fascinating_number.drive`)
 
 Demonstrates `mechanic` functions returning booleans, string concatenation (`accelerate`), `mileage`, `seat [...]`, and nested `cruise_while` loops.
 
 ```bash
-./calc 05_fascinating_number.calc
+./calc 05_fascinating_number.drive
 ```
 
 Expected output (with the default `car number transport 192!`):
@@ -144,7 +144,7 @@ Expected output (with the default `car number transport 192!`):
 192 is fascinating
 ```
 
-To test other inputs (such as other fascinating numbers like `219` or `273`, or edge cases like a two-digit number `99`, `100`, or `1920`), edit line 41 of `05_fascinating_number.calc` and re-run `./calc 05_fascinating_number.calc`.
+To test other inputs (such as other fascinating numbers like `219` or `273`, or edge cases like a two-digit number `99`, `100`, or `1920`), edit line 41 of `05_fascinating_number.drive` and re-run `./calc 05_fascinating_number.drive`.
 
 ---
 
@@ -165,7 +165,7 @@ All lexical, syntax, and runtime errors throw `CalcError`, which `main()` catche
 make docs      # generates Doxygen HTML docs in docs/code/html/index.html
 make style     # runs cpplint across include/, src/, and src/project/
 make static    # runs cppcheck static analysis
-make memcheck  # runs valgrind on example.calc
+make memcheck  # runs valgrind on example.drive
 make all       # runs static, style, and memcheck
 ```
 
@@ -179,12 +179,12 @@ make all       # runs static, style, and memcheck
 ├── src/                # Implementation files (*.cpp) corresponding to include/*.h
 │   └── project/
 │       └── main.cpp    # CLI entry point (reads file, runs Lexer -> Parser -> Program)
-├── 01_hello_world.calc        # Demo Program 1: Hello World
-├── 02_odd_or_even.calc        # Demo Program 2: Odd or Even
-├── 03_factorial.calc          # Demo Program 3: Recursive Factorial
-├── 04_max_character.calc      # Demo Program 4: Maximum Occurring Character
-├── 05_fascinating_number.calc # Demo Program 5: Fascinating Number
-├── example.calc               # Basic arithmetic sample program
+├── 01_hello_world.drive        # Demo Program 1: Hello World
+├── 02_odd_or_even.drive        # Demo Program 2: Odd or Even
+├── 03_factorial.drive          # Demo Program 3: Recursive Factorial
+├── 04_max_character.drive      # Demo Program 4: Maximum Occurring Character
+├── 05_fascinating_number.drive # Demo Program 5: Fascinating Number
+├── example.drive               # Basic arithmetic sample program
 ├── grammar.ebnf               # Final DriveScript EBNF grammar
 ├── AI_USE.md                  # AI tool usage disclosure
 ├── Makefile                   # Build, run, docs, style, static, and memcheck targets
