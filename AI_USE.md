@@ -11,3 +11,7 @@ Ivan He:
 
 Heidi Andres:
     Used AI to debug a function in the parser.
+
+Rosty Barannikov:
+    Used AI to check language for matching EBNF, looking up missing implementations that were necessary and help with generating
+    proper Doxygen comments. AI was also used to review code written by others
