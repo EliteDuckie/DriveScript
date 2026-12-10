@@ -1,0 +1,11 @@
+StartEngine
+
+bumperSticker Live program B: expressions and strings
+radio 2 accelerate 3 up-shift 4!
+radio (2 accelerate 3) up-shift 4!
+radio (4 diff_lane 4)!
+radio yield (green-light merge red-light)!
+radio (red-light split green-light)!
+radio mileage("")!
+
+TurnOffEngine

@@ -1,0 +1,26 @@
+StartEngine
+
+bumperSticker Live program C: conditionals and iteration
+mechanic grade(car s) {
+  intersection s faster_match 90 {
+    pitstop "A"!
+  } detour intersection s faster_match 80 {
+    pitstop "B"!
+  } detour {
+    pitstop "C"!
+  }
+}
+
+radio grade(95)!
+radio grade(85)!
+radio grade(50)!
+
+bumperSticker Loop that runs zero times
+car i transport 0!
+cruise_while i slower_than 0 {
+  radio "x"!
+  i transport i accelerate 1!
+}
+radio "done"!
+
+TurnOffEngine

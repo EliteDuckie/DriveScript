@@ -1,0 +1,10 @@
+StartEngine
+
+bumperSticker Live program D2: wrong argument count
+mechanic add(car a, car b) {
+  pitstop a accelerate b!
+}
+
+radio add(1)!
+
+TurnOffEngine
