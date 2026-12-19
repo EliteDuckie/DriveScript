@@ -192,4 +192,11 @@ make all       # runs static, style, and memcheck
 └── CPPLINT.cfg                # cpplint style rules
 ```
 
+## Authors
+- Heidi Andres
+- Rosty Barannikov
+- Ivana Bilicic
+- Ivan He
+- Vova Voronin
+
 ---
